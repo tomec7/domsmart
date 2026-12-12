@@ -1,9 +1,8 @@
-# Smart Dom Servis
+# DomSmart
 
-Slovenský web o nasadení a správe Home Assistanta pre domácnosti a firmy. Publikuje sa z koreňa vetvy `main` cez GitHub Pages.
+Slovenský web o nasadení a správe Home Assistanta pre domácnosti a firmy. GitHub Pages publikuje web z koreňa vetvy `main`.
 
-Verejný web: https://tomec7.github.io/smart-dom-servis/
+- Verejný web: https://domsmart.sk/
+- Lokálny náhľad: `python3 -m http.server 8765`
 
-Lokálny náhľad: `python3 -m http.server 8765`.
-
-Ovládací panel a kalkulačka pracujú s modelovými údajmi v prehliadači. Výrezy z reálneho Home Assistanta sú statické obrázky bez pripojenia k inštalácii. Fotografie tabletu, firmy a domu sú ilustračné vizualizácie. Formulár vytvára súbor na stiahnutie. Cenník aj termíny sú orientačné.
+Verejné demo a kalkulačka používajú modelové údaje. Kontaktný formulár posiela dopyty cez FormSubmit do podpory PROTECHTB a adresu návštevníka nastavuje ako Reply-To. Cenník uvádza orientačné ceny s DPH.

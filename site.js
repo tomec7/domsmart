@@ -483,8 +483,8 @@ const brief = $("#brief-form");
 document.querySelectorAll("[data-offer]").forEach(link => {
   link.addEventListener("click", () => {
     brief.elements.namedItem("offer").value = link.dataset.offer;
-    if (link.dataset.offer.includes("Firma")) brief.elements.namedItem("space").value = "Firma";
-    if (link.dataset.offer.includes("Domácnosť")) brief.elements.namedItem("space").value = "Domácnosť";
+    if (link.dataset.space) brief.elements.namedItem("space").value = link.dataset.space;
+    $("#form-status").textContent = "";
   });
 });
 
@@ -505,7 +505,7 @@ brief.addEventListener("submit", async event => {
   const offer = values.get("offer");
   const email = values.get("email");
   const payload = new URLSearchParams({
-    _subject: "Smart Dom Servis – " + offer,
+    _subject: "DomSmart – " + offer,
     email,
     _replyto: email,
     _captcha: "false",

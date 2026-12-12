@@ -47,10 +47,7 @@ img { display: block; max-width: 100%; }
 .header { border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
 .brand { display: inline-flex; gap: .55rem; align-items: center; font-size: clamp(1.05rem,2vw,1.35rem); font-weight: 800; letter-spacing: -.065em; text-decoration: none; line-height: 1.04; white-space: nowrap; }
-.brand-mark { display: inline-flex; gap: 3px; align-items: center; justify-content: center; background: #193e31; width: 35px; height: 35px; flex: 0 0 35px; border-radius: 9px; }
-.brand-mark i { width: 3px; height: 10px; background: var(--mint); border-radius: 3px; }
-.brand-mark i:nth-child(2) { height: 19px; }
-.brand-mark i:nth-child(3) { height: 14px; }
+.brand-mark { width: 40px; height: 40px; flex: 0 0 40px; }
 .header nav { display: flex; align-items: center; gap: clamp(.85rem,2.4vw,2.1rem); font-weight: 750; font-size: .92rem; }
 .header nav a { text-decoration: none; color: var(--muted); }
 .header nav a:hover, .text-link:hover { text-decoration: underline; }
@@ -70,6 +67,7 @@ img { display: block; max-width: 100%; }
 .actions { margin-top: 1.45rem; display: flex; flex-wrap: wrap; gap: .9rem 1.25rem; align-items: center; }
 .hero-facts { margin-top: clamp(1.3rem,3vw,2.3rem); display: grid; grid-template-columns: .9fr .95fr 1.2fr; gap: .55rem; border-top: 1px solid var(--line); padding-top: .9rem; }
 .hero-facts dt { font-size: .86rem; font-weight: 650; color: var(--muted); }
+.hero-facts dd small { display: block; font-size: .73rem; font-weight: 750; color: var(--muted); letter-spacing: 0; }
 .hero-facts dd { font-size: clamp(.95rem,1.65vw,1.32rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.3; }
 .hero-figure { position: relative; overflow: hidden; border-radius: 17px; background: #352f28; }
 .hero-figure img { width: 100%; height: auto; aspect-ratio: 1.22; object-fit: cover; object-position: center; }
@@ -354,6 +352,7 @@ dialog figcaption { text-align: center; padding-top: .45rem; }
 @media (max-width: 620px) {
   .demo-overview, .trip-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .camera-demo { grid-template-columns: minmax(0, 1fr); }
+  .camera-view { width: 100%; min-width: 0; min-height: 0; }
   .device { padding: .6rem; }
   .device-bottom { flex-wrap: wrap; }
   .demo-fold > summary:not(.trip-row summary) > small { display: none; }
@@ -373,3 +372,5 @@ dialog figcaption { text-align: center; padding-top: .45rem; }
 #flow-preview { --node-size: clamp(43px,8vw,60px); gap: .1rem 0; padding: .52rem .25rem; }
 #flow-preview .flow-node strong { font-size: clamp(.94rem,1.9vw,1.18rem); }
 #flow-preview .flow-node small { font-size: .79rem; }
+
+.price .price-tax { display: block; margin-top: .15rem; color: var(--muted); font-size: .78rem; letter-spacing: 0; }
