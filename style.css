@@ -223,6 +223,9 @@ details[open] summary::after { content: "−"; }
 .contact > div > p:last-child { margin-top: .85rem; max-width: 43ch; }
 .contact form { display: grid; gap: .64rem; }
 .contact form button { justify-self: start; }
+.contact form [hidden] { display: none; }
+.contact-email { margin-top: .75rem; overflow-wrap: anywhere; }
+.contact form button:disabled { opacity: .7; cursor: wait; }
 .form-note, .form-status { font-size: .875rem; color: var(--muted); }
 .form-status:not(:empty) { font-weight: 800; }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: .7rem 1.35rem; flex-wrap: wrap; border-top: 1px solid var(--line); min-height: 85px; padding-block: .9rem; color: var(--muted); font-size: .9rem; }
@@ -366,3 +369,7 @@ dialog figcaption { text-align: center; padding-top: .45rem; }
 .day-block-bars i { width: min(28%, 31px); border-radius: 3px 3px 0 0; background: #eab96d; }
 .day-block-bars .day-load { background: #72c4e8; }
 @media (max-width: 380px) { .day-bars button { font-size: .72rem; } }
+
+#flow-preview { --node-size: clamp(43px,8vw,60px); gap: .1rem 0; padding: .52rem .25rem; }
+#flow-preview .flow-node strong { font-size: clamp(.94rem,1.9vw,1.18rem); }
+#flow-preview .flow-node small { font-size: .79rem; }

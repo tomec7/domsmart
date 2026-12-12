@@ -488,7 +488,11 @@ document.querySelectorAll("[data-offer]").forEach(link => {
   });
 });
 
-brief.addEventListener("submit", event => {
+const contactAddress = $("#contact-address").textContent.trim();
+const briefSubmit = brief.querySelector('button[type="submit"]');
+briefSubmit.disabled = false;
+
+brief.addEventListener("submit", async event => {
   event.preventDefault();
   const values = new FormData(brief);
   const description = String(values.get("description")).trim();
@@ -498,17 +502,35 @@ brief.addEventListener("submit", event => {
     brief.elements.namedItem("description").focus();
     return;
   }
-  const text = ["Podklady ku konzultácii – Smart Dom Servis", "", "Typ priestoru: " + values.get("space"),
-    "Mám záujem o: " + values.get("offer"), "", description].join("\n");
-  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "smart-dom-servis-konzultacia.txt";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-  status.textContent = "Podklady sa stiahli ako textový súbor.";
+  const offer = values.get("offer");
+  const email = values.get("email");
+  const payload = new URLSearchParams({
+    _subject: "Smart Dom Servis – " + offer,
+    email,
+    _replyto: email,
+    _captcha: "false",
+    _honey: values.get("_honey"),
+    "Typ priestoru": values.get("space"),
+    "Služba": offer,
+    "Opis dopytu": description,
+  });
+  briefSubmit.disabled = true;
+  status.textContent = "Odosielame dopyt…";
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/" + contactAddress, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: payload,
+    });
+    const data = await response.json();
+    if (!response.ok || ![true, "true"].includes(data.success)) throw new Error("Odoslanie zlyhalo");
+    brief.reset();
+    status.textContent = "Dopyt bol odoslaný. Odpovieme na e-mail, ktorý ste uviedli.";
+  } catch {
+    status.textContent = "Dopyt sa nepodarilo odoslať. Skúste znova alebo použite kontaktný e-mail.";
+  } finally {
+    briefSubmit.disabled = false;
+  }
 });
 
 const energyScenarios = {
@@ -540,7 +562,7 @@ const energyLabels = {
 const cableColors = { pv: "#ffc568", grid: "#d0a6fb", tesla: "#68b9ff", battery: "#7ce3b9", house: "#96c9fd" };
 const flowMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let activeEnergy = energyScenarios.solar;
-let cableEndpoints = null;
+let liveDrawing = null;
 let frameRequest = 0;
 let flowInView = false;
 
@@ -549,16 +571,23 @@ function centerInMap(icon, bounds) {
   return { x: box.left - bounds.left + box.width / 2, y: box.top - bounds.top + box.height / 2 };
 }
 
-function measureFlow() {
-  if (!flowContext) return;
-  const bounds = flowCanvas.getBoundingClientRect();
+function measureFlowDrawing(map) {
+  const canvas = map.querySelector("canvas");
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  const bounds = canvas.getBoundingClientRect();
   const scale = Math.min(2, window.devicePixelRatio || 1);
-  flowCanvas.width = Math.round(bounds.width * scale);
-  flowCanvas.height = Math.round(bounds.height * scale);
-  flowContext.setTransform(scale, 0, 0, scale, 0, 0);
-  cableEndpoints = Object.fromEntries([...energyMap.querySelectorAll("[data-flow-node]")].map(node =>
+  canvas.width = Math.round(bounds.width * scale);
+  canvas.height = Math.round(bounds.height * scale);
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+  const endpoints = Object.fromEntries([...map.querySelectorAll("[data-flow-node]")].map(node =>
     [node.dataset.flowNode, centerInMap(node.querySelector("i"), bounds)]
   ));
+  return { canvas, context, endpoints };
+}
+
+function measureFlow() {
+  liveDrawing = measureFlowDrawing(energyMap);
   drawFlow(0);
 }
 
@@ -567,16 +596,16 @@ function cubicCoordinate(start, control1, control2, end, t) {
   return inverse ** 3 * start + 3 * inverse ** 2 * t * control1 + 3 * inverse * t ** 2 * control2 + t ** 3 * end;
 }
 
-function drawFlow(time) {
-  if (!flowContext || !cableEndpoints) return;
-  const context = flowContext;
-  context.clearRect(0, 0, flowCanvas.width, flowCanvas.height);
+function drawFlow(time, drawing = liveDrawing, energy = activeEnergy, still = false) {
+  if (!drawing) return;
+  const { canvas, context, endpoints } = drawing;
+  context.clearRect(0, 0, canvas.width, canvas.height);
   context.lineCap = "round";
-  const hub = cableEndpoints.hub;
+  const hub = endpoints.hub;
   Object.keys(cableColors).forEach((key, index) => {
-    const power = activeEnergy[key];
+    const power = energy[key];
     const inward = key === "pv" || key === "grid" && power > 0 || key === "battery" && power < 0;
-    const node = cableEndpoints[key];
+    const node = endpoints[key];
     const [start, end] = inward ? [node, hub] : [hub, node];
     const midX = (start.x + end.x) / 2;
     const color = cableColors[key];
@@ -589,7 +618,7 @@ function drawFlow(time) {
     if (!power) return;
     const speed = 1800 + 800 / Math.max(1, Math.abs(power));
     const offset = (time / speed + index * .21) % 1;
-    const t = flowMotion.matches ? .52 : offset;
+    const t = still || flowMotion.matches ? .52 : offset;
     const x = cubicCoordinate(start.x, midX, midX, end.x, t);
     const y = cubicCoordinate(start.y, start.y, end.y, end.y, t);
     context.beginPath();
@@ -638,3 +667,7 @@ flowMotion.addEventListener("change", () => {
   drawFlow(performance.now());
   requestFlowFrame();
 });
+
+const flowPreview = $("#flow-preview");
+const previewEnergy = { pv: 10.50, grid: -.30, tesla: 8.40, battery: .80, house: 1.00 };
+new ResizeObserver(() => drawFlow(0, measureFlowDrawing(flowPreview), previewEnergy, true)).observe(flowPreview);
