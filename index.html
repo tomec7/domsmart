@@ -3,19 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DomSmart | Home Assistant, automatizácie a správa na diaľku</title>
-  <meta name="description" content="Nasadenie a správa Home Assistanta pre domácnosti a firmy. Svetlá, kúrenie, žalúzie, alarmy, fotovoltika, nabíjanie áut a technológie prevádzky. Orientačný cenník, ukážky a kalkulačka úspor.">
+  <title>DomSmart | Inštalácia a správa Home Assistant na Slovensku</title>
+  <meta name="description" content="Inštalácia a vzdialená správa Home Assistanta pre domácnosti a firmy na Slovensku. Prepojíme svetlá, klimatizáciu, kúrenie, žalúzie a fotovoltiku. Pozrite si ukážky a cenník.">
   <link rel="canonical" href="https://domsmart.sk/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="sk_SK">
   <meta property="og:url" content="https://domsmart.sk/">
   <meta property="og:site_name" content="DomSmart">
   <meta property="og:title" content="DomSmart | Home Assistant pre domácnosti a firmy">
   <meta property="og:description" content="Nasadenie od 249 €, správa od 29 € mesačne. Ceny s DPH. Pozrite si ovládací panel, príklady integrácií a kalkulačku úspor.">
   <meta property="og:image" content="https://domsmart.sk/tablet-dashboard.jpg">
+  <meta property="og:image:alt" content="Nástenný tablet s ukážkou energetického dashboardu">
   <meta name="theme-color" content="#f5f7f3">
   <link rel="icon" href="domsmart.png" type="image/png" sizes="160x160">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="site.js?v=8" defer></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=9" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://domsmart.sk/#website",
+    "name": "DomSmart",
+    "url": "https://domsmart.sk/",
+    "inLanguage": "sk"
+  }
+  </script>
 </head>
 <body id="hore">
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -30,7 +42,7 @@
 <main id="obsah">
   <section class="hero shell" aria-labelledby="main-title">
     <div class="hero-copy">
-      <p class="eyebrow">Home Assistant pre domácnosti a firmy</p>
+      <p class="eyebrow">Home Assistant pre domácnosti a firmy na Slovensku</p>
       <h1 id="main-title">Celá smart domácnosť <span>v jednej aplikácii.</span></h1>
       <p class="lead">Svetlá máte v jednej aplikácii, kúrenie v druhej a pri žalúziách si zakaždým spomínate, kde sa ovládajú? Home Assistant spojí kompatibilné zariadenia do jednej aplikácie. Keď odchádzate, jedným ťuknutím zhasnete, stíšite kúrenie a zatiahnete žalúzie.</p>
       <div class="actions"><a class="button button-primary" href="#konzultacia">Bezplatná konzultácia</a><a class="text-link" href="#ukazky">Vyskúšať ovládanie</a></div>
@@ -147,7 +159,7 @@
         </article>
 
         <div class="showcase-grid">
-          <article class="showcase-story">
+          <article class="showcase-story showcase-solar">
             <div class="showcase-copy">
               <p class="showcase-category">Domácnosť · fotovoltika</p>
               <h4>Odkiaľ sa nabíja auto?</h4>
@@ -167,17 +179,63 @@
               <figcaption>Modelový príklad · Tesla nabíja iba z FV</figcaption>
             </figure>
           </article>
-          <article class="showcase-story">
+          <article class="showcase-story showcase-hvac">
             <div class="showcase-copy">
               <p class="showcase-category">Domácnosť · tepelný komfort</p>
               <h4>Klimatizácia alebo vykurovanie podľa výkonu fotovoltiky</h4>
               <p>Home Assistant sleduje výkon fotovoltiky aj spotrebu domu. Keď je dostatok prebytkov, môže automaticky spustiť chladenie alebo vykurovanie podľa nastavenej teploty. V ukážke si môžete ručne zmeniť teplotu.</p>
               <button type="button" class="showcase-link" id="showcase-climate">Vyskúšať ovládanie klimatizácie</button>
             </div>
-            <figure class="showcase-screen">
-              <button class="photo-button" type="button" data-photo="ha-klima.jpg" data-caption="FV režim klimatizácie · výrez z reálneho Home Assistanta" aria-label="Zväčšiť výrez nastavení klimatizácie"><img src="ha-klima.jpg" alt="Prepínače FV režimu klimatizácie, kúrenia a chladenia" loading="lazy"></button>
-              <figcaption>Výrez z Home Assistanta</figcaption>
-            </figure>
+            <div class="hvac-demo" id="hvac-demo" aria-label="Modelové nastavenia klimatizácie">
+              <p class="hvac-hint">Ukážkové nastavenia. Podrobnosti zobrazíte cez ⓘ.</p>
+              <div class="hvac-groups">
+                <section class="hvac-group">
+                  <h5>Kúrenie</h5>
+                  <div class="hvac-row">
+                    <span id="hvac-heat-label">Kúrenie z prebytkov FV</span>
+                    <button class="hvac-info" type="button" aria-label="Informácie: Kúrenie z prebytkov FV" aria-controls="hvac-heat-info" aria-expanded="false">ⓘ</button>
+                    <button id="hvac-heat" class="toggle hvac-switch" type="button" role="switch" aria-checked="true" aria-labelledby="hvac-heat-label"></button>
+                    <p class="hvac-tip" id="hvac-heat-info" hidden>Povolí kúrenie, keď fotovoltika po odpočítaní spotreby domácnosti dodáva dosť výkonu a miestnosť treba zohriať.</p>
+                  </div>
+                  <div class="hvac-row">
+                    <span id="hvac-stop-label">Vypnutie ručne zapnutého kúrenia</span>
+                    <button class="hvac-info" type="button" aria-label="Informácie: Vypnutie ručne zapnutého kúrenia" aria-controls="hvac-stop-info" aria-expanded="false">ⓘ</button>
+                    <button id="hvac-stop" class="toggle hvac-switch" type="button" role="switch" aria-checked="false" aria-labelledby="hvac-stop-label"></button>
+                    <p class="hvac-tip" id="hvac-stop-info" hidden>Keď prebytky nestačia počas nastavenej doby, môže vypnúť aj ručne zapnuté kúrenie. Nechajte vypnuté, ak má ručné kúrenie pokračovať.</p>
+                  </div>
+                </section>
+                <section class="hvac-group">
+                  <h5>Chladenie</h5>
+                  <div class="hvac-row">
+                    <span id="hvac-cool-label">Chladenie z prebytkov FV</span>
+                    <button class="hvac-info" type="button" aria-label="Informácie: Chladenie z prebytkov FV" aria-controls="hvac-cool-info" aria-expanded="false">ⓘ</button>
+                    <button id="hvac-cool" class="toggle hvac-switch" type="button" role="switch" aria-checked="true" aria-labelledby="hvac-cool-label"></button>
+                    <p class="hvac-tip" id="hvac-cool-info" hidden>Povolí chladenie, keď je miestnosť teplejšia než nastavená hodnota a fotovoltika má dostatočný prebytok.</p>
+                  </div>
+                  <div class="hvac-row">
+                    <span id="hvac-cool-stop-label">Vypnutie chladenia pri poklese výroby</span>
+                    <button class="hvac-info" type="button" aria-label="Informácie: Vypnutie chladenia pri poklese výroby" aria-controls="hvac-cool-stop-info" aria-expanded="false">ⓘ</button>
+                    <button id="hvac-cool-stop" class="toggle hvac-switch" type="button" role="switch" aria-checked="true" aria-labelledby="hvac-cool-stop-label"></button>
+                    <p class="hvac-tip" id="hvac-cool-stop-info" hidden>Vypne chladenie spustené FV automatizáciou, ak prebytky dlhšie nestačia. Krátky pokles pri mraku môže vyčkať podľa nastavenej doby.</p>
+                  </div>
+                </section>
+                <section class="hvac-group">
+                  <h5>Spoločné nastavenia</h5>
+                  <div class="hvac-row">
+                    <span id="hvac-master-label">Automatizácie klimatizácie</span>
+                    <button class="hvac-info" type="button" aria-label="Informácie: Automatizácie klimatizácie" aria-controls="hvac-master-info" aria-expanded="false">ⓘ</button>
+                    <button id="hvac-master" class="toggle hvac-switch" type="button" role="switch" aria-checked="true" aria-labelledby="hvac-master-label"></button>
+                    <p class="hvac-tip" id="hvac-master-info" hidden>Hlavný vypínač pravidiel v ukážke. Pozastaví automatické kúrenie, chladenie aj ich upozornenia.</p>
+                  </div>
+                  <div class="hvac-row">
+                    <span id="hvac-alert-label">Upozornenie pri vypnutí</span>
+                    <button class="hvac-info" type="button" aria-label="Informácie: Upozornenie pri vypnutí" aria-controls="hvac-alert-info" aria-expanded="false">ⓘ</button>
+                    <button id="hvac-alert" class="toggle hvac-switch" type="button" role="switch" aria-checked="true" aria-labelledby="hvac-alert-label"></button>
+                    <p class="hvac-tip" id="hvac-alert-info" hidden>Pošle upozornenie, keď pravidlo vypne kúrenie alebo chladenie kvôli nedostatočnému prebytku.</p>
+                  </div>
+                </section>
+              </div>
+            </div>
           </article>
         </div>
       </section>

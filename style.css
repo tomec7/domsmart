@@ -374,3 +374,23 @@ dialog figcaption { text-align: center; padding-top: .45rem; }
 #flow-preview .flow-node small { font-size: .79rem; }
 
 .price .price-tax { display: block; margin-top: .15rem; color: var(--muted); font-size: .78rem; letter-spacing: 0; }
+
+.showcase-grid { grid-template-columns: minmax(0, 1fr); }
+.showcase-solar { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto; align-items: center; }
+.showcase-solar .showcase-screen { padding-top: .7rem; }
+.showcase-hvac { grid-template-rows: auto auto; }
+.hvac-demo { padding: 0 clamp(1rem, 2.5vw, 1.6rem) 1rem; }
+.hvac-hint { color: #c4ddd0; font-size: .88rem; margin-bottom: .6rem; }
+.hvac-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
+.hvac-group { min-width: 0; border: 1px solid #507264; background: #142e27; border-radius: 9px; }
+.hvac-group h5 { margin: 0; padding: .6rem .72rem; color: #c1eed3; font-size: .95rem; line-height: 1.25; }
+.hvac-row { display: grid; grid-template-columns: minmax(0,1fr) 40px 46px; gap: .25rem; align-items: center; min-height: 53px; padding: .2rem .55rem; border-top: 1px solid #3e6153; }
+.hvac-row > span { min-width: 0; line-height: 1.25; font-size: .91rem; }
+.hvac-info { min-height: 40px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #b7efd1; font-size: 1.15rem; }
+.hvac-info[aria-expanded="true"], .hvac-info:hover { color: white; background: #264b3e; }
+.hvac-tip { grid-column: 1 / -1; padding: .5rem .62rem; margin: .05rem 0 .45rem; color: #e2f6e8; background: #264b3e; border-radius: 6px; font-size: .88rem; line-height: 1.43; }
+.hvac-switch:disabled { opacity: .46; cursor: default; }
+@media (max-width: 760px) {
+  .showcase-solar, .hvac-groups { grid-template-columns: minmax(0, 1fr); }
+  .showcase-solar .showcase-screen { padding-top: 0; }
+}

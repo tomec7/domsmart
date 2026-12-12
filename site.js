@@ -671,3 +671,65 @@ flowMotion.addEventListener("change", () => {
 const flowPreview = $("#flow-preview");
 const previewEnergy = { pv: 10.50, grid: -.30, tesla: 8.40, battery: .80, house: 1.00 };
 new ResizeObserver(() => drawFlow(0, measureFlowDrawing(flowPreview), previewEnergy, true)).observe(flowPreview);
+
+const hvacDemo = $("#hvac-demo");
+const hvacMaster = $("#hvac-master");
+let activeHvacInfo = null;
+let pinnedHvacInfo = null;
+
+function showHvacInfo(trigger) {
+  if (activeHvacInfo) {
+    activeHvacInfo.setAttribute("aria-expanded", "false");
+    document.getElementById(activeHvacInfo.getAttribute("aria-controls")).hidden = true;
+  }
+  activeHvacInfo = trigger;
+  if (trigger) {
+    trigger.setAttribute("aria-expanded", "true");
+    document.getElementById(trigger.getAttribute("aria-controls")).hidden = false;
+  }
+}
+
+hvacDemo.querySelectorAll(".hvac-info").forEach(trigger => {
+  const row = trigger.closest(".hvac-row");
+  trigger.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse" && !pinnedHvacInfo) showHvacInfo(trigger);
+  });
+  row.addEventListener("pointerleave", () => {
+    if (!pinnedHvacInfo && activeHvacInfo === trigger && !trigger.matches(":focus-visible")) showHvacInfo(null);
+  });
+  trigger.addEventListener("focus", () => {
+    if (trigger.matches(":focus-visible")) {
+      pinnedHvacInfo = null;
+      showHvacInfo(trigger);
+    }
+  });
+  trigger.addEventListener("blur", () => {
+    if (!pinnedHvacInfo && activeHvacInfo === trigger) showHvacInfo(null);
+  });
+  trigger.addEventListener("click", () => {
+    pinnedHvacInfo = pinnedHvacInfo === trigger ? null : trigger;
+    showHvacInfo(pinnedHvacInfo);
+  });
+});
+
+hvacDemo.addEventListener("click", event => {
+  const toggle = event.target.closest(".hvac-switch");
+  if (!toggle) return;
+  const enabled = toggle.getAttribute("aria-checked") === "false";
+  toggle.setAttribute("aria-checked", String(enabled));
+  if (toggle === hvacMaster) {
+    hvacDemo.querySelectorAll(".hvac-switch:not(#hvac-master)").forEach(rule => { rule.disabled = !enabled; });
+  }
+});
+document.addEventListener("click", event => {
+  if (activeHvacInfo && !event.target.closest(".hvac-row")?.contains(activeHvacInfo)) {
+    pinnedHvacInfo = null;
+    showHvacInfo(null);
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && activeHvacInfo) {
+    pinnedHvacInfo = null;
+    showHvacInfo(null);
+  }
+});
