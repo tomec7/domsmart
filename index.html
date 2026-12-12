@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Dom Servis | Home Assistant pre domácnosti a firmy</title>
+  <meta name="description" content="Návrh, inštalácia a správa Home Assistanta na diaľku na Slovensku. Automatizácie, fotovoltika, nabíjanie auta, dashboardy, aktualizácie a zálohy pre domácnosti a firmy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Smart Dom Servis | Správa Home Assistanta na diaľku">
+  <meta property="og:description" content="Prepojené zariadenia, zrozumiteľné dashboardy a priebežná správa pre domácnosti a firmy.">
+  <meta name="theme-color" content="#f5f7f3">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="hore">
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+<header class="header">
+  <div class="shell header-inner">
+    <a class="brand" href="#hore"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Smart Dom Servis</a>
+    <nav aria-label="Hlavné menu"><a href="#sluzby">Služby</a><a href="#ukazka">Ukážka</a><a href="#postup">Ako to funguje</a></nav>
+    <a class="button button-outline" href="#kontakt">Pripraviť dopyt</a>
+  </div>
+</header>
+
+<main id="obsah">
+  <section class="hero shell" aria-labelledby="main-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span aria-hidden="true"></span> Správa Home Assistanta na diaľku</p>
+      <h1 id="main-title">Home Assistant <span class="hero-accent">pre domácnosti a firmy.</span></h1>
+      <p class="lead">Prepojíme technológie vo vašej domácnosti alebo firme do jedného systému. Navrhneme automatizácie, pripravíme prehľadné ovládanie a postaráme sa o priebežnú správu.</p>
+      <div class="hero-actions"><a class="button button-primary" href="#kontakt">Pripraviť dopyt</a><a class="text-link" href="#ukazka">Pozrieť ukážku</a></div>
+    </div>
+    <figure class="hero-visual">
+      <img src="smart-home.jpg" width="1500" height="1000" alt="Moderný dom s fotovoltickými panelmi a osvetlenými oknami pri súmraku" fetchpriority="high">
+      <figcaption class="hero-data">
+        <div class="hero-data-head"><span>Energia domu</span><small>Ukážka</small></div>
+        <div class="hero-data-body"><div><small>Výroba FV</small><strong>4,8 <span>kW</span></strong></div><div><small>Odber zo siete</small><strong>0,0 <span>kW</span></strong></div></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="sluzby" class="services section shell" aria-labelledby="services-title">
+    <div class="section-head">
+      <div><p class="eyebrow">Služby</p><h2 id="services-title">Od prepojenia zariadení<br class="desktop"> po každodennú správu</h2></div>
+      <p>Začíname podľa toho, čo už máte a čo chcete zlepšiť. Rozsah a cenu potvrdíme po úvodnej konzultácii.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service"><div class="service-icon icon-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Nasadenie a integrácie</h3><p>Nový Home Assistant alebo prevzatie existujúcej inštalácie. Overíme kompatibilitu a zapojíme svetlá, zásuvky, klímu, senzory a ďalšie zariadenia.</p></article>
+      <article class="service"><div class="service-icon icon-bars" aria-hidden="true"><i></i><i></i><i></i></div><h3>Automatizácie a dashboardy</h3><p>Od ovládania kúrenia po prehľad výroby FV, spotreby a nabíjania auta. Pripravíme ovládanie aj upozornenia podľa vašich pravidiel.</p></article>
+      <article class="service"><div class="service-icon icon-care" aria-hidden="true"><i></i><i></i></div><h3>Správa na diaľku</h3><p>Aktualizácie, zálohy, diagnostika a úpravy po dohode. Vzdialený prístup nastavíme podľa dohodnutých oprávnení.</p></article>
+    </div>
+  </section>
+
+  <section id="ukazka" class="demo" aria-labelledby="demo-title">
+    <div class="shell demo-inner">
+      <div class="demo-copy">
+        <p class="eyebrow">Interaktívna ukážka</p>
+        <h2 id="demo-title">Rovnaký systém.<br>Iné priority.</h2>
+        <p>Vyberte typ priestoru a pozrite si, ktoré údaje a automatizácie by ste mohli mať na jednom mieste.</p>
+        <div class="demo-tabs" role="tablist" aria-label="Typ priestoru">
+          <button type="button" id="tab-home" role="tab" aria-selected="true" aria-controls="sample-panel" data-mode="home">Domácnosť</button>
+          <button type="button" id="tab-office" role="tab" aria-selected="false" aria-controls="sample-panel" data-mode="office" tabindex="-1">Firma</button>
+        </div>
+        <p class="sample-note">Ilustračné údaje. Ukážka vychádza z riešení pre fotovoltiku, Teslu a klímu.</p>
+      </div>
+      <div class="sample-panel" id="sample-panel" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+        <div class="sample-top"><h3 id="sample-title">Energia a nabíjanie</h3><span>Modelové údaje</span></div>
+        <div class="metrics" id="sample-metrics">
+          <div class="metric"><span>Výroba FV</span><strong>4,8 <small>kW</small></strong></div>
+          <div class="metric"><span>Dom</span><strong>0,9 <small>kW</small></strong></div>
+          <div class="metric"><span>Nabíjanie auta</span><strong>3,6 <small>kW</small></strong></div>
+        </div>
+        <div class="sample-chart">
+          <div class="chart-heading"><strong id="chart-title">Výroba fotovoltiky počas dňa</strong><span>kW</span></div>
+          <div class="chart-bars" id="chart-bars" role="img" aria-label="Ilustračný graf výroby fotovoltiky od rána do večera"></div>
+          <div class="chart-times" aria-hidden="true"><span>06:00</span><span>12:00</span><span>18:00</span></div>
+        </div>
+        <div class="sample-rule"><span class="sample-rule-icon" aria-hidden="true">✓</span><div><strong id="rule-title">Nabíjanie z prebytku FV</strong><p id="rule-text">Upozornenie, keď je dosť energie na nabíjanie auta.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="postup" class="section shell" aria-labelledby="process-title">
+    <div class="section-head">
+      <div><p class="eyebrow">Ako to funguje</p><h2 id="process-title">Od konzultácie po odovzdanie</h2></div>
+      <p>Pred prvou zmenou si dohodneme, čo má systém robiť a ako bude prebiehať vzdialená správa.</p>
+    </div>
+    <ol class="process">
+      <li><h3>Zmapujeme zariadenia</h3><p>Prejdeme existujúcu techniku, pripojenie a situácie, ktoré chcete automatizovať.</p></li>
+      <li><h3>Navrhneme a otestujeme</h3><p>Nastavíme integrácie, ovládanie a pravidlá. Pred odovzdaním prejdeme bežné scenáre.</p></li>
+      <li><h3>Odovzdáme a spravujeme</h3><p>Dostanete prístup aj popis nastavenia. Rozsah údržby a podpory si dohodneme vopred.</p></li>
+    </ol>
+  </section>
+
+  <section class="faq shell" aria-labelledby="faq-title">
+    <h2 id="faq-title">Časté otázky</h2>
+    <div>
+      <details><summary>Viete prevziať existujúci Home Assistant?</summary><p>Áno. Najprv prejdeme konfiguráciu, zálohy a stav integrácií. Potom navrhneme konkrétne úpravy alebo rozsah pravidelnej správy.</p></details>
+      <details><summary>Musím vymeniť zariadenia?</summary><p>Začíname kontrolou kompatibility vašich zariadení. Náhradu navrhneme, ak existujúce zariadenie nepodporuje funkciu, ktorú potrebujete.</p></details>
+      <details><summary>Potrebujem internet na ovládanie?</summary><p>Lokálne integrácie a automatizácie môžu fungovať aj bez internetu. Vzdialený prístup a zariadenia závislé od cloudu pripojenie potrebujú.</p></details>
+      <details><summary>Koľko stojí nasadenie a správa?</summary><p>Cenu určuje počet zariadení, rozsah automatizácií a dohodnutá podpora. Po úvodnom zmapovaní navrhneme cenu nasadenia aj priebežnej správy.</p></details>
+    </div>
+  </section>
+
+  <section class="contact-section shell" id="kontakt" aria-labelledby="contact-title">
+    <div class="contact">
+      <div class="contact-copy"><p class="eyebrow">Dopyt</p><h2 id="contact-title">Čo má váš systém zvládnuť?</h2><p>Napíšte, čo už používate a čo chcete prepojiť alebo spravovať.</p></div>
+      <form id="brief-form">
+        <label for="space">Typ priestoru</label>
+        <select id="space" name="space"><option>Domácnosť</option><option>Firma</option></select>
+        <label for="need">Čo potrebujete</label>
+        <select id="need" name="need"><option>Nové nasadenie</option><option>Vylepšenie existujúceho systému</option><option>Priebežná správa na diaľku</option></select>
+        <label for="description">Vaša predstava</label>
+        <textarea id="description" name="description" rows="3" required maxlength="2000" placeholder="Napríklad fotovoltika, nabíjanie auta a ovládanie klímy…"></textarea>
+        <button class="button button-primary" type="submit">Stiahnuť dopyt</button>
+        <p class="form-note">Kontaktná adresa ešte nie je aktivovaná. Dopyt sa stiahne ako textový súbor.</p>
+        <p class="form-status" role="status" id="form-status"></p>
+        <noscript><p>Na vytvorenie textového súboru je potrebný JavaScript.</p></noscript>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="shell footer">
+  <a class="brand" href="#hore"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Smart Dom Servis</a>
+  <p>Nezávislé služby pre Home Assistant na Slovensku.</p>
+  <a class="text-link" href="#hore">Späť hore</a>
+</footer>
+</body>
+</html>
