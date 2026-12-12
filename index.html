@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#f5f7f3">
   <link rel="icon" href="domsmart.png" type="image/png" sizes="160x160">
   <link rel="stylesheet" href="style.css?v=7">
-  <script src="site.js?v=7" defer></script>
+  <script src="site.js?v=8" defer></script>
 </head>
 <body id="hore">
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -132,10 +132,10 @@
           <div class="showcase-copy">
             <p class="showcase-category">Firma · scéna Zatvorenie</p>
             <h4>Po zatvorení stačí jedna scéna</h4>
-            <p>Svetlá predajne a skladu zhasnú, klíma prejde na 17 °C a alarm začne strážiť.</p>
+            <p>Svetlá predajne a skladu zhasnú, klimatizácia prejde na 17 °C a alarm začne strážiť.</p>
             <ul class="showcase-outcomes" aria-label="Stav po spustení scény">
               <li><span>Svetlá</span><strong>Vypnuté</strong></li>
-              <li><span>Klíma</span><strong>17 °C</strong></li>
+              <li><span>Klimatizácia</span><strong>17 °C</strong></li>
               <li><span>Alarm</span><strong>Stráži</strong></li>
             </ul>
             <button type="button" class="button button-light" id="showcase-office">Vyskúšať scénu Zatvorenie</button>
@@ -170,12 +170,12 @@
           <article class="showcase-story">
             <div class="showcase-copy">
               <p class="showcase-category">Domácnosť · tepelný komfort</p>
-              <h4>Klíma podľa výkonu fotovoltiky</h4>
-              <p>Pri dostatočnej výrobe môže FV režim zapnúť chladenie. V deme si môžete ručne vyskúšať nastavenie teploty.</p>
-              <button type="button" class="showcase-link" id="showcase-climate">Vyskúšať ovládanie klímy</button>
+              <h4>Klimatizácia alebo vykurovanie podľa výkonu fotovoltiky</h4>
+              <p>Home Assistant sleduje výkon fotovoltiky aj spotrebu domu. Keď je dostatok prebytkov, môže automaticky spustiť chladenie alebo vykurovanie podľa nastavenej teploty. V ukážke si môžete ručne zmeniť teplotu.</p>
+              <button type="button" class="showcase-link" id="showcase-climate">Vyskúšať ovládanie klimatizácie</button>
             </div>
             <figure class="showcase-screen">
-              <button class="photo-button" type="button" data-photo="ha-klima.jpg" data-caption="FV režim klímy · výrez z reálneho Home Assistanta" aria-label="Zväčšiť výrez nastavení klímy"><img src="ha-klima.jpg" alt="Prepínače FV režimu klímy, kúrenia a chladenia" loading="lazy"></button>
+              <button class="photo-button" type="button" data-photo="ha-klima.jpg" data-caption="FV režim klimatizácie · výrez z reálneho Home Assistanta" aria-label="Zväčšiť výrez nastavení klimatizácie"><img src="ha-klima.jpg" alt="Prepínače FV režimu klimatizácie, kúrenia a chladenia" loading="lazy"></button>
               <figcaption>Výrez z Home Assistanta</figcaption>
             </figure>
           </article>
@@ -188,7 +188,7 @@
     <div class="section-head"><div><p class="eyebrow">Integrácie</p><h2 id="integrations-title">Čo vieme prepojiť</h2></div><p>Pri konzultácii preveríme presné modely, dostupnosť integrácií a to, ktoré funkcie sa dajú ovládať lokálne či cez cloud.</p></div>
     <div class="catalog">
       <article><h3>Svetlá a zásuvky</h3><p>Zóny, stmievanie, prítomnosť, meranie a ručné ovládanie.</p><span>Shelly · Zigbee · Hue</span></article>
-      <article><h3>Klíma, kúrenie a žalúzie</h3><p>Rozvrhy, teplotné zóny, tienenie a reakcia na otvorené okno.</p><span>SmartThings · termostaty · rolety</span></article>
+      <article><h3>Klimatizácia, kúrenie a žalúzie</h3><p>Rozvrhy, teplotné zóny, tienenie a reakcia na otvorené okno.</p><span>SmartThings · termostaty · rolety</span></article>
       <article><h3>Médiá a alarmy</h3><p>TV a audio v scénach, stav kompatibilného alarmu a upozornenia.</p><span>Cast · TV · alarmové panely</span></article>
       <article><h3>Energia a elektromobily</h3><p>Výroba, odber, prebytky, tarifa, nabíjanie a reporty.</p><span>Solinteg · TeslaMate · Grafana</span></article>
       <article><h3>Tlačiarne, servery a počítače</h3><p>Stav pripojenia, upozornenia na výpadok, toner alebo zálohu, prípadne zapnutie počítača cez Wake-on-LAN.</p><span>IPP · Wake-on-LAN · MQTT</span></article>
@@ -200,7 +200,7 @@
     <div class="cases-head"><h3>Tri príklady, ako technika spolupracuje</h3></div>
     <div class="case-list">
       <article class="use-case"><img src="smart-home.jpg" alt="Rodinný dom s fotovoltickými panelmi" loading="lazy"><div><p class="eyebrow">Fotovoltika a elektromobil</p><h3>Auto nabíja podľa prebytku</h3><p>Menič → Home Assistant → kompatibilný wallbox. Po zohľadnení odberu domu systém upraví prúd alebo pošle upozornenie, ak sa nabíjačka ovláda samostatne. Dashboard rozdelí energiu z FV a zo siete.</p></div></article>
-      <article class="use-case"><div class="case-visual case-sequence" aria-hidden="true"><span>Obsadenosť</span><b>+</b><span>Otváracie hodiny</span><b>→</b><span>Svetlá · klíma · žalúzie</span></div><div><p class="eyebrow">Kancelária a predajňa</p><h3>Zatvorenie prepne prevádzku do útlmu</h3><p>Časový plán, senzory prítomnosti a teploty riadia zóny. Pri odchode vypnú vybrané svetlá, upravia klímu a nastavia tienenie. Správca môže jednotlivé zóny ovládať ručne.</p></div></article>
+      <article class="use-case"><div class="case-visual case-sequence" aria-hidden="true"><span>Obsadenosť</span><b>+</b><span>Otváracie hodiny</span><b>→</b><span>Svetlá · klimatizácia · žalúzie</span></div><div><p class="eyebrow">Kancelária a predajňa</p><h3>Zatvorenie prepne prevádzku do útlmu</h3><p>Časový plán, senzory prítomnosti a teploty riadia zóny. Pri odchode vypnú vybrané svetlá, upravia klimatizáciu a nastavia tienenie. Správca môže jednotlivé zóny ovládať ručne.</p></div></article>
       <article class="use-case"><div class="case-visual case-status" aria-hidden="true"><span><i></i> Server dostupný</span><span><i></i> Záloha dokončená</span><span><i></i> Tlačiareň · nízky toner</span></div><div><p class="eyebrow">Technika firmy</p><h3>Výpadok alebo problém so zálohou má adresáta</h3><p>Spojenie s tlačiarňou, serverom a počítačmi sa kontroluje v intervaloch. Pri opakovanom výpadku služby alebo neúspešnej zálohe dostane správca správu. Kompatibilná tlačiareň môže hlásiť toner cez IPP.</p></div></article>
     </div>
   </section>

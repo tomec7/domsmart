@@ -6,7 +6,7 @@ const demos = {
     initial: { lights: true, kitchen: false, climate: true, temperature: 22, shades: 70, media: false, alarm: false, socket: true, desk: false, watering: false, lawn: false },
     scene: { lights: false, kitchen: false, climate: true, temperature: 18, shades: 0, media: false, alarm: true, socket: false, desk: false, watering: false, lawn: false },
     sceneName: "Scéna Odchod",
-    description: "Zhasne svetlá, vypne zásuvky a médiá, stiahne žalúzie, nastaví klímu na 18 °C a zapne alarm.",
+    description: "Zhasne svetlá, vypne zásuvky a médiá, stiahne žalúzie, nastaví klimatizáciu na 18 °C a zapne alarm.",
     groups: [
       ["Svetlá a zásuvky", "4 ovládače", [
         ["lights", "☀", "Svetlo v obývačke", "Osvetlenie", "Zapnuté", "Vypnuté"],
@@ -14,8 +14,8 @@ const demos = {
         ["socket", "ϟ", "Zásuvka v obývačke", "Spotrebiče", "Zapnutá", "Vypnutá"],
         ["desk", "ϟ", "Zásuvka pri stole", "Pracovňa", "Zapnutá", "Vypnutá"],
       ]],
-      ["Klíma, žalúzie a médiá", "Teplota a tienenie", [
-        ["climate", "°C", "Klíma", "Obývačka", "Aktívna", "Vypnutá"],
+      ["Klimatizácia, žalúzie a médiá", "Teplota a tienenie", [
+        ["climate", "°C", "Klimatizácia", "Obývačka", "Aktívna", "Vypnutá"],
         ["shades", "▤", "Žalúzie", "Poloha 0–100 %"],
         ["media", "▶", "TV a audio", "Obývačka", "Zapnuté", "Vypnuté"],
         ["sensors", "CO₂", "Kvalita vzduchu", "Senzor v izbe", "620 ppm"],
@@ -33,12 +33,12 @@ const demos = {
     initial: { lights: true, kitchen: true, climate: true, temperature: 22, shades: 45, media: true, alarm: false },
     scene: { lights: false, kitchen: false, climate: true, temperature: 17, shades: 0, media: false, alarm: true },
     sceneName: "Scéna Zatvorenie",
-    description: "Zhasne svetlá, vypne obrazovku, zatiahne žalúzie, nastaví klímu na 17 °C a zapne alarm.",
+    description: "Zhasne svetlá, vypne obrazovku, zatiahne žalúzie, nastaví klimatizáciu na 17 °C a zapne alarm.",
     groups: [
-      ["Prevádzka", "Svetlá, klíma a alarm", [
+      ["Prevádzka", "Svetlá, klimatizácia a alarm", [
         ["lights", "☀", "Svetlá predajne", "Osvetlenie", "Zapnuté", "Vypnuté"],
         ["kitchen", "☀", "Svetlá skladu", "Osvetlenie", "Zapnuté", "Vypnuté"],
-        ["climate", "°C", "Klíma", "Otvorená kancelária", "Aktívna", "Vypnutá"],
+        ["climate", "°C", "Klimatizácia", "Otvorená kancelária", "Aktívna", "Vypnutá"],
         ["shades", "▤", "Žalúzie", "Poloha 0–100 %"],
         ["media", "▶", "Obrazovka", "Recepcia", "Zapnutá", "Vypnutá"],
         ["alarm", "♢", "Alarm", "Režim prevádzky", "Stráži", "Vypnutý"],
@@ -101,8 +101,8 @@ function renderDevice([key, icon, name, subtitle, on, off]) {
   card.append(symbol, element("h4", null, name), element("p", null, subtitle), bottom);
   if (key === "climate" && devices.climate) {
     const stepper = element("div", "stepper");
-    stepper.append(control("temperature-down", "Znížiť teplotu klímy", "−", "device-button"),
-      control("temperature-up", "Zvýšiť teplotu klímy", "+", "device-button"));
+    stepper.append(control("temperature-down", "Znížiť teplotu klimatizácie", "−", "device-button"),
+      control("temperature-up", "Zvýšiť teplotu klimatizácie", "+", "device-button"));
     card.append(stepper);
   }
   if (key === "shades") {
