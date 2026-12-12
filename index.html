@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://tomec7.github.io/smart-dom-servis/tablet-dashboard.jpg">
   <meta name="theme-color" content="#f5f7f3">
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="site.js?v=4" defer></script>
 </head>
 <body id="hore">
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -51,15 +51,78 @@
 
   <section class="section studio" id="ukazky" aria-labelledby="demo-title">
     <div class="shell">
-      <div class="section-head"><div><p class="eyebrow">Interaktívna ukážka</p><h2 id="demo-title">Vyskúšajte si dashboard</h2></div><p>Zapnite svetlo, upravte klímu alebo spustite scénu. Ovládanie používa modelové zariadenia a funguje priamo v prehliadači.</p></div>
+      <div class="section-head"><div><p class="eyebrow">Interaktívna ukážka</p><h2 id="demo-title">Vyskúšajte si dashboard</h2></div><p>Ovládajte virtuálnu domácnosť podľa nášho Home Assistanta. Všetky zariadenia, jazdy a merania v deme sú modelové.</p></div>
       <div class="console">
-        <div class="console-header"><div><p>Ovládací panel</p><h3 id="console-title">Domácnosť</h3></div><div class="segmented" role="tablist" aria-label="Prostredie"><button id="demo-home" type="button" role="tab" aria-selected="true" aria-controls="device-panel" data-mode="home">Domácnosť</button><button id="demo-office" type="button" role="tab" aria-selected="false" aria-controls="device-panel" data-mode="office" tabindex="-1">Firma</button></div></div>
+        <div class="console-header"><div><p>Virtuálny Home Assistant</p><h3 id="console-title">Domácnosť</h3></div><div class="segmented" role="tablist" aria-label="Prostredie"><button id="demo-home" type="button" role="tab" aria-selected="true" aria-controls="device-panel" data-mode="home">Domácnosť</button><button id="demo-office" type="button" role="tab" aria-selected="false" aria-controls="device-panel" data-mode="office" tabindex="-1">Firma</button></div></div>
         <div id="device-panel" role="tabpanel" aria-labelledby="demo-home" tabindex="0">
-          <div class="device-grid" id="device-grid"></div><noscript><p>Interaktívne ovládanie a kalkulačka potrebujú JavaScript.</p></noscript>
-          <div class="console-footer"><div><strong id="scene-title">Scéna Odchod</strong><p id="scene-description">Vypne svetlá, zásuvku a médiá, stiahne žalúzie, nastaví klímu na 18 °C a aktivuje režim stráženia v ukážke.</p></div><div class="scene-actions"><button type="button" class="button button-light" id="apply-scene">Spustiť scénu</button><button type="button" class="quiet" id="reset-demo">Obnoviť ukážku</button></div></div>
+          <div class="demo-overview" aria-label="Prehľad stavu">
+            <a href="#tok-energie"><span>Fotovoltika</span><strong id="overview-pv">6,40 kW</strong></a>
+            <a href="#tok-energie"><span>Tesla nabíja</span><strong id="overview-tesla">4,20 kW</strong></a>
+            <a href="#kniha-jazd"><span>TeslaMate</span><strong>Kniha jázd</strong></a>
+            <a href="#demo-alarm"><span>Alarm</span><strong id="overview-alarm">Vypnutý</strong></a>
+          </div>
+          <div id="device-grid"></div><noscript><p>Interaktívne ovládanie a kalkulačka potrebujú JavaScript.</p></noscript>
+          <details class="demo-fold" id="demo-security">
+            <summary><span>Kamery</span><small>Náhľady a pohyb</small></summary>
+            <div class="camera-demo">
+              <div class="camera-view" id="camera-view"><img src="smart-home.jpg" alt="Ilustračný pohľad na exteriér domu" loading="lazy"><div class="camera-overlay"><span id="camera-name">Vstup</span><span id="camera-feedback">Bez pohybu</span></div></div>
+              <div class="camera-control">
+                <div class="segmented" aria-label="Výber virtuálnej kamery"><button type="button" data-camera="entrance" aria-pressed="true">Vstup</button><button type="button" data-camera="interior" aria-pressed="false">Interiér</button></div>
+                <div class="camera-actions"><button type="button" class="demo-action" id="camera-power" aria-pressed="true">Vypnúť náhľad</button><button type="button" class="demo-action" id="camera-motion">Simulovať pohyb</button></div>
+                <p id="camera-event" role="status">Pripravené na simuláciu.</p>
+              </div>
+            </div>
+          </details>
+          <div class="console-footer"><div><strong id="scene-title">Scéna Odchod</strong><p id="scene-description"></p></div><div class="scene-actions"><button type="button" class="button button-light" id="apply-scene">Spustiť scénu</button><button type="button" class="quiet" id="reset-demo">Obnoviť ukážku</button></div></div>
           <p class="demo-status" id="device-status" role="status"></p>
         </div>
       </div>
+      <section class="energy-demo" id="tok-energie" aria-labelledby="flow-title">
+        <div class="flow-copy">
+          <p class="eyebrow">Modelová ukážka podľa Home Assistanta</p>
+          <h3 id="flow-title">Tok energie</h3>
+          <p>Prepnite situáciu a sledujte, odkiaľ prichádza výkon a kam ide.</p>
+          <div class="flow-scenarios" aria-label="Situácia v ukážke toku energie">
+            <button type="button" data-flow-scenario="solar" aria-pressed="true">Slnečný deň</button>
+            <button type="button" data-flow-scenario="mixed" aria-pressed="false">Solár a sieť</button>
+            <button type="button" data-flow-scenario="evening" aria-pressed="false">Večer z batérie</button>
+          </div>
+          <p class="flow-detail" id="flow-detail" aria-live="polite">Tesla nabíja výkonom 4,20 kW iba z fotovoltiky. Prebytok 0,30 kW ide do siete.</p>
+        </div>
+        <div class="flow-map" id="flow-map">
+          <canvas aria-hidden="true"></canvas>
+          <div class="flow-node" data-flow-node="pv"><i aria-hidden="true"></i><span>Fotovoltika</span><strong>6,40 kW</strong><small>Vyrába</small></div>
+          <div class="flow-node" data-flow-node="grid"><i aria-hidden="true"></i><span>Sieť</span><strong>0,30 kW</strong><small>Export</small></div>
+          <div class="flow-node flow-hub" data-flow-node="hub"><i aria-hidden="true"></i><span>Menič</span></div>
+          <div class="flow-node" data-flow-node="tesla"><i aria-hidden="true"></i><span>Tesla</span><strong>4,20 kW</strong><small>Nabíjanie</small></div>
+          <div class="flow-node" data-flow-node="battery"><i aria-hidden="true"></i><span>Batéria</span><strong>0,80 kW</strong><small>Nabíja sa</small></div>
+          <div class="flow-node" data-flow-node="house"><i aria-hidden="true"></i><span>Dom</span><strong>1,10 kW</strong><small>Spotreba</small></div>
+        </div>
+      </section>
+      <details class="demo-fold trips" id="vyroba-a-spotreba">
+        <summary><span>Výroba a spotreba</span><small>Modelový deň</small></summary>
+        <div class="trip-body">
+          <div class="trip-kpis" id="energy-totals"></div>
+          <div class="day-legend"><span>Výroba FV</span><span>Spotreba</span></div>
+          <div class="day-bars" id="energy-bars" aria-label="Energia po štvorhodinových blokoch"></div>
+          <p class="trip-intro" id="energy-block" aria-live="polite"></p>
+        </div>
+      </details>
+      <details class="demo-fold trips" id="kniha-jazd">
+        <summary><span>Kniha jázd <small>TeslaMate</small></span><small>Jazdy, trasy a súčty</small></summary>
+        <div class="trip-body">
+          <p class="trip-intro">Ukážkové jazdy so všeobecnými názvami miest. Trasy sú schematické.</p>
+          <div class="trip-filters" aria-label="Obdobie knihy jázd">
+            <button type="button" data-trip-range="day" aria-pressed="false">Deň</button>
+            <button type="button" data-trip-range="month" aria-pressed="true">Mesiac</button>
+            <button type="button" data-trip-range="year" aria-pressed="false">Rok</button>
+            <button type="button" data-trip-range="all" aria-pressed="false">Celkom</button>
+          </div>
+          <div id="trip-period" class="trip-period"><button type="button" id="trip-prev" aria-label="Predchádzajúce obdobie">‹</button><strong id="trip-label" aria-live="polite"></strong><button type="button" id="trip-next" aria-label="Nasledujúce obdobie">›</button></div>
+          <div class="trip-kpis" id="trip-totals" aria-live="polite"></div>
+          <div id="trip-list"></div>
+        </div>
+      </details>
       <div class="gallery">
         <figure><button class="photo-button" type="button" data-photo="ha-energia.jpg" data-caption="Tok energie · výrez z reálneho Home Assistanta"><img src="ha-energia.jpg" alt="Tok energie medzi fotovoltikou, distribučnou sieťou, domom a Teslou" loading="lazy"></button><figcaption><strong>Tok energie</strong><span>Výrez z reálneho Home Assistanta</span></figcaption></figure>
         <figure><button class="photo-button" type="button" data-photo="ha-klima.jpg" data-caption="FV režim klímy · výrez z reálneho Home Assistanta"><img src="ha-klima.jpg" alt="Prepínače režimu klímy a automatizácií fotovoltiky v Home Assistante" loading="lazy"></button><figcaption><strong>Riadenie klímy</strong><span>Výrez z reálneho Home Assistanta</span></figcaption></figure>

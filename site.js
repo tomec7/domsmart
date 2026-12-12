@@ -3,44 +3,54 @@
 const demos = {
   home: {
     title: "Domácnosť",
-    initial: { lights: true, climate: true, temperature: 22, shades: true, media: false, alarm: false, socket: true, watering: false },
-    scene: { lights: false, climate: true, temperature: 18, shades: false, media: false, alarm: true, socket: false, watering: false },
+    initial: { lights: true, kitchen: false, climate: true, temperature: 22, shades: 70, media: false, alarm: false, socket: true, desk: false, watering: false, lawn: false },
+    scene: { lights: false, kitchen: false, climate: true, temperature: 18, shades: 0, media: false, alarm: true, socket: false, desk: false, watering: false, lawn: false },
     sceneName: "Scéna Odchod",
-    description: "Vypne svetlá, zásuvku a médiá, stiahne žalúzie, nastaví klímu na 18 °C a zapne režim stráženia v ukážke.",
-    devices: [
-      ["lights", "SV", "Svetlá", "Obývačka", "Zapnuté", "Vypnuté"],
-      ["climate", "°C", "Klíma", "Teplotná zóna", "Aktívna", "Vypnutá"],
-      ["shades", "ŽA", "Žalúzie", "Tienenie", "Vytiahnuté", "Stiahnuté"],
-      ["media", "AV", "Médiá", "TV a audio", "Zapnuté", "Vypnuté"],
-      ["alarm", "AL", "Alarm", "Režim domu", "Stráži", "Vypnutý"],
-      ["socket", "ZÁ", "Zásuvka", "Vybraný okruh", "Zapnutá", "Vypnutá"],
-      ["sensors", "CO₂", "Senzory", "Kvalita vzduchu", "620 ppm"],
-      ["energy", "FV", "Fotovoltika", "Okamžitý výkon", "4,8 kW"],
-      ["camera", "KA", "Kamery", "Stav pripojenia", "Dostupné"],
-      ["vacuum", "RO", "Vysávač", "Stav robota", "V dokovacej stanici"],
-      ["watering", "ZA", "Závlaha", "Zóna záhrady", "Zapnutá", "Vypnutá"],
-      ["car", "EV", "Nabíjanie auta", "Z prebytku FV", "3,6 kW"],
+    description: "Zhasne svetlá, vypne zásuvky a médiá, stiahne žalúzie, nastaví klímu na 18 °C a zapne alarm.",
+    groups: [
+      ["Svetlá a zásuvky", "4 ovládače", [
+        ["lights", "☀", "Svetlo v obývačke", "Osvetlenie", "Zapnuté", "Vypnuté"],
+        ["kitchen", "☀", "Kuchynské svetlo", "Osvetlenie", "Zapnuté", "Vypnuté"],
+        ["socket", "ϟ", "Zásuvka v obývačke", "Spotrebiče", "Zapnutá", "Vypnutá"],
+        ["desk", "ϟ", "Zásuvka pri stole", "Pracovňa", "Zapnutá", "Vypnutá"],
+      ]],
+      ["Klíma, žalúzie a médiá", "Teplota a tienenie", [
+        ["climate", "°C", "Klíma", "Obývačka", "Aktívna", "Vypnutá"],
+        ["shades", "▤", "Žalúzie", "Poloha 0–100 %"],
+        ["media", "▶", "TV a audio", "Obývačka", "Zapnuté", "Vypnuté"],
+        ["sensors", "CO₂", "Kvalita vzduchu", "Senzor v izbe", "620 ppm"],
+      ]],
+      ["Alarm a závlaha", "Stráženie a zóny záhrady", [
+        ["alarm", "♢", "Alarm", "Režim domu", "Stráži", "Vypnutý"],
+        ["watering", "◉", "Záhon", "Závlaha · zóna A", "Polieva", "Vypnutá"],
+        ["lawn", "◉", "Trávnik", "Závlaha · zóna B", "Polieva", "Vypnutá"],
+        ["vacuum", "◎", "Robotický vysávač", "Stav robota", "V doku"],
+      ]],
     ],
   },
   office: {
     title: "Firma",
-    initial: { lights: true, climate: true, temperature: 22, shades: true, media: true, alarm: false },
-    scene: { lights: false, climate: true, temperature: 17, shades: false, media: false, alarm: true },
+    initial: { lights: true, kitchen: true, climate: true, temperature: 22, shades: 45, media: true, alarm: false },
+    scene: { lights: false, kitchen: false, climate: true, temperature: 17, shades: 0, media: false, alarm: true },
     sceneName: "Scéna Zatvorenie",
-    description: "Vypne vybrané svetlá a obrazovky, zatiahne žalúzie, nastaví klímu na 17 °C a zapne režim stráženia v ukážke.",
-    devices: [
-      ["lights", "SV", "Svetlá", "Predajná zóna", "Zapnuté", "Vypnuté"],
-      ["climate", "°C", "Klíma", "Otvorená kancelária", "Aktívna", "Vypnutá"],
-      ["shades", "ŽA", "Žalúzie", "Okná na slnečnej strane", "Vytiahnuté", "Stiahnuté"],
-      ["media", "AV", "Médiá", "Obrazovka na recepcii", "Zapnutá", "Vypnutá"],
-      ["alarm", "AL", "Alarm", "Režim prevádzky", "Stráži", "Vypnutý"],
-      ["printer", "IP", "Tlačiareň", "Toner", "18 %"],
-      ["server", "IT", "Server", "Posledná záloha", "Úspešná"],
-      ["computer", "PC", "Počítač", "Stav siete", "Dostupný"],
-      ["sensors", "CO₂", "Senzory", "Kvalita vzduchu", "720 ppm"],
-      ["camera", "KA", "Kamery", "Stav pripojenia", "Dostupné"],
-      ["network", "SI", "Sieť", "DNS a dostupnosť", "Bez výpadku"],
-      ["charger", "EV", "Firemné nabíjanie", "Aktívne nabíjačky", "2 zo 4"],
+    description: "Zhasne svetlá, vypne obrazovku, zatiahne žalúzie, nastaví klímu na 17 °C a zapne alarm.",
+    groups: [
+      ["Prevádzka", "Svetlá, klíma a alarm", [
+        ["lights", "☀", "Svetlá predajne", "Osvetlenie", "Zapnuté", "Vypnuté"],
+        ["kitchen", "☀", "Svetlá skladu", "Osvetlenie", "Zapnuté", "Vypnuté"],
+        ["climate", "°C", "Klíma", "Otvorená kancelária", "Aktívna", "Vypnutá"],
+        ["shades", "▤", "Žalúzie", "Poloha 0–100 %"],
+        ["media", "▶", "Obrazovka", "Recepcia", "Zapnutá", "Vypnutá"],
+        ["alarm", "♢", "Alarm", "Režim prevádzky", "Stráži", "Vypnutý"],
+      ]],
+      ["Technika a senzory", "Sieť, tlač a zálohy", [
+        ["printer", "IP", "Tlačiareň", "Toner", "18 %"],
+        ["server", "IT", "Server", "Posledná záloha", "Úspešná"],
+        ["computer", "PC", "Počítač", "Stav siete", "Dostupný"],
+        ["sensors", "CO₂", "Kvalita vzduchu", "Otvorená kancelária", "720 ppm"],
+        ["network", "SI", "Sieť", "DNS a dostupnosť", "Bez výpadku"],
+        ["charger", "EV", "Firemné nabíjanie", "Aktívne nabíjačky", "2 zo 4"],
+      ]],
     ],
   },
 };
@@ -51,7 +61,9 @@ const deviceGrid = $("#device-grid");
 const panel = $("#device-panel");
 const deviceStatus = $("#device-status");
 let mode = "home";
-let devices = { ...demos[mode].initial };
+const deviceStates = Object.fromEntries(Object.entries(demos).map(([key, demo]) => [key, { ...demo.initial }]));
+let devices = deviceStates[mode];
+const openedGroups = { home: new Set([0]), office: new Set([0]) };
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
@@ -68,29 +80,68 @@ function control(key, label, content, className) {
   return button;
 }
 
+function renderDevice([key, icon, name, subtitle, on, off]) {
+  const card = element("article", "device");
+  const symbol = element("span", "device-icon", icon);
+  symbol.setAttribute("aria-hidden", "true");
+  const bottom = element("div", "device-bottom");
+  const value = off == null ? on : devices[key] ? on : off;
+  const display = {
+    climate: devices.climate ? devices.temperature + " °C" : value,
+    shades: devices.shades + " %",
+  };
+  if (devices[key] === true || (key === "shades" && devices.shades > 0)) card.classList.add("device-active");
+  bottom.append(element("span", "device-value", display[key] ?? value));
+  if (off != null) {
+    const button = control(key, name, null, "toggle");
+    button.setAttribute("role", "switch");
+    button.setAttribute("aria-checked", String(devices[key]));
+    bottom.append(button);
+  }
+  card.append(symbol, element("h4", null, name), element("p", null, subtitle), bottom);
+  if (key === "climate" && devices.climate) {
+    const stepper = element("div", "stepper");
+    stepper.append(control("temperature-down", "Znížiť teplotu klímy", "−", "device-button"),
+      control("temperature-up", "Zvýšiť teplotu klímy", "+", "device-button"));
+    card.append(stepper);
+  }
+  if (key === "shades") {
+    const slider = element("input", "shade-slider");
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = "100";
+    slider.value = devices.shades;
+    slider.setAttribute("aria-label", "Poloha žalúzií");
+    slider.addEventListener("input", () => {
+      devices.shades = slider.valueAsNumber;
+      bottom.firstChild.textContent = devices.shades + " %";
+      card.classList.toggle("device-active", devices.shades > 0);
+    });
+    card.append(slider);
+  }
+  return card;
+}
+
 function renderDevices(restoreFocus) {
-  deviceGrid.replaceChildren(...demos[mode].devices.map(([key, icon, name, subtitle, on, off]) => {
-    const card = element("article", "device");
-    const symbol = element("span", "device-icon", icon);
-    symbol.setAttribute("aria-hidden", "true");
-    const bottom = element("div", "device-bottom");
-    const value = off == null ? on : devices[key] ? on : off;
-    bottom.append(element("span", "device-value", key === "climate" && devices.climate ? devices.temperature + " °C" : value));
-    if (off != null) {
-      const button = control(key, name, null, "toggle");
-      button.setAttribute("role", "switch");
-      button.setAttribute("aria-checked", String(devices[key]));
-      bottom.append(button);
-    }
-    card.append(symbol, element("h4", null, name), element("p", null, subtitle), bottom);
-    if (key === "climate" && devices.climate) {
-      const stepper = element("div", "stepper");
-      stepper.append(control("temperature-down", "Znížiť teplotu klímy", "−", "device-button"),
-        control("temperature-up", "Zvýšiť teplotu klímy", "+", "device-button"));
-      card.append(stepper);
-    }
-    return card;
+  const currentMode = mode;
+  const open = openedGroups[currentMode];
+  deviceGrid.replaceChildren(...demos[mode].groups.map(([title, subtitle, entries], index) => {
+    const group = element("details", "demo-fold");
+    group.open = open.has(index);
+    if (entries.some(([key]) => key === "alarm")) group.id = "demo-alarm";
+    group.addEventListener("toggle", () => {
+      if (!group.isConnected) return;
+      if (group.open) open.add(index);
+      else open.delete(index);
+    });
+    const label = element("summary");
+    label.append(element("span", null, title), element("small", null, subtitle));
+    const cards = element("div", "device-grid");
+    cards.append(...entries.map(renderDevice));
+    group.append(label, cards);
+    return group;
   }));
+  $("#overview-alarm").textContent = devices.alarm ? "Stráži" : "Vypnutý";
   if (restoreFocus) {
     [...deviceGrid.querySelectorAll("button")].find(button => button.dataset.control === restoreFocus)?.focus();
   }
@@ -99,7 +150,7 @@ function renderDevices(restoreFocus) {
 function selectDemo(tab, focus = false) {
   mode = tab.dataset.mode;
   const demo = demos[mode];
-  devices = { ...demo.initial };
+  devices = deviceStates[mode];
   tabs.forEach(candidate => {
     candidate.setAttribute("aria-selected", String(tab === candidate));
     candidate.tabIndex = tab === candidate ? 0 : -1;
@@ -132,23 +183,23 @@ deviceGrid.addEventListener("click", event => {
     deviceStatus.textContent = "Nastavená teplota " + devices.temperature + " °C.";
   } else {
     devices[key] = !devices[key];
-    const [, , name, , on, off] = demos[mode].devices.find(device => device[0] === key);
+    const [, , name, , on, off] = demos[mode].groups.flatMap(group => group[2]).find(device => device[0] === key);
     deviceStatus.textContent = name + " · " + (devices[key] ? on : off);
   }
   renderDevices(key);
 });
 
 $("#apply-scene").addEventListener("click", () => {
-  devices = { ...demos[mode].scene };
+  Object.assign(devices, demos[mode].scene);
   renderDevices();
   deviceStatus.textContent = demos[mode].sceneName + " je v ukážke aktívna.";
 });
 $("#reset-demo").addEventListener("click", () => {
-  devices = { ...demos[mode].initial };
+  Object.assign(devices, demos[mode].initial);
   renderDevices();
   deviceStatus.textContent = "Ukážka je v pôvodnom stave.";
 });
-renderDevices();
+selectDemo(tabs[0]);
 
 const presets = {
   office: [3, 3, 260, .22, 16000, 8, .13, 12000, 40, .22, .07],
@@ -196,6 +247,214 @@ presetButtons.forEach(button => {
 });
 computeSavings();
 
+const cameras = {
+  entrance: { name: "Vstup", image: "smart-home.jpg", alt: "Ilustračný pohľad na exteriér domu", active: true },
+  interior: { name: "Interiér", image: "office-lighting.jpg", alt: "Ilustračný pohľad do interiéru", active: true },
+};
+let selectedCamera = "entrance";
+let motionTimeout;
+const cameraButtons = [...document.querySelectorAll("[data-camera]")];
+
+function renderCamera() {
+  const camera = cameras[selectedCamera];
+  const view = $("#camera-view");
+  const image = view.querySelector("img");
+  image.src = camera.image;
+  image.alt = camera.alt;
+  image.hidden = !camera.active;
+  view.classList.remove("motion");
+  $("#camera-name").textContent = camera.name;
+  $("#camera-feedback").textContent = camera.active ? "Bez pohybu" : "Náhľad vypnutý";
+  $("#camera-power").textContent = camera.active ? "Vypnúť náhľad" : "Zapnúť náhľad";
+  $("#camera-power").setAttribute("aria-pressed", String(camera.active));
+  $("#camera-motion").disabled = !camera.active;
+  cameraButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.camera === selectedCamera)));
+}
+
+cameraButtons.forEach(button => button.addEventListener("click", () => {
+  clearTimeout(motionTimeout);
+  selectedCamera = button.dataset.camera;
+  renderCamera();
+  $("#camera-event").textContent = "Vybraná kamera " + cameras[selectedCamera].name.toLowerCase() + ".";
+}));
+$("#camera-power").addEventListener("click", () => {
+  clearTimeout(motionTimeout);
+  const camera = cameras[selectedCamera];
+  camera.active = !camera.active;
+  renderCamera();
+  $("#camera-event").textContent = camera.active ? "Náhľad je zapnutý." : "Náhľad je vypnutý.";
+});
+$("#camera-motion").addEventListener("click", () => {
+  clearTimeout(motionTimeout);
+  $("#camera-view").classList.add("motion");
+  $("#camera-feedback").textContent = "Zachytený pohyb";
+  $("#camera-event").textContent = "Zachytený pohyb · " + cameras[selectedCamera].name + (devices.alarm ? " · Alarm v deme upozornil." : " · Alarm je vypnutý.");
+  motionTimeout = setTimeout(renderCamera, 4800);
+});
+$("#reset-demo").addEventListener("click", () => {
+  clearTimeout(motionTimeout);
+  Object.values(cameras).forEach(camera => { camera.active = true; });
+  selectedCamera = "entrance";
+  renderCamera();
+  $("#camera-event").textContent = "Pripravené na simuláciu.";
+});
+
+const tripExamples = [
+  ["2026-12-12", "14:20", "Domov", "Nákupná zóna", 17.4, 25, 2.8, 1],
+  ["2026-12-12", "09:05", "Športovisko", "Domov", 22.8, 32, 3.9, 2],
+  ["2026-12-12", "07:55", "Domov", "Športovisko", 23.1, 33, 4.1, 3],
+  ["2026-12-09", "17:47", "Kancelária", "Domov", 34.6, 43, 6.1, 1],
+  ["2026-12-09", "07:40", "Domov", "Kancelária", 34.3, 41, 5.7, 2],
+  ["2026-11-27", "16:12", "Návšteva", "Domov", 71.8, 61, 12.4, 3],
+  ["2026-11-27", "10:28", "Domov", "Návšteva", 72.1, 65, 12.8, 1],
+  ["2026-10-04", "08:40", "Domov", "Výlet", 134.5, 116, 22.1, 2],
+  ["2025-12-19", "12:02", "Domov", "Servis", 58.2, 60, 10.1, 3],
+];
+const tripDates = new Intl.DateTimeFormat("sk-SK", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" });
+const tripMonths = new Intl.DateTimeFormat("sk-SK", { month: "long", year: "numeric", timeZone: "UTC" });
+const rangeButtons = [...document.querySelectorAll("[data-trip-range]")];
+const tripAnchors = { day: new Date("2026-12-12"), month: new Date("2026-12-01"), year: new Date("2026-01-01") };
+let tripRange = "month";
+
+function demoRoute(kind) {
+  const canvas = element("canvas", "trip-route");
+  canvas.width = 640;
+  canvas.height = 240;
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", "Schéma modelovej trasy od štartu po cieľ");
+  const ctx = canvas.getContext("2d");
+  const trace = (points, color, width) => {
+    ctx.beginPath();
+    points.forEach(([x, y], i) => { if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  };
+  ctx.fillStyle = "#182c29";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  trace([[310, 0], [345, 45], [290, 83], [292, 132], [350, 240]], "#223c46", 33);
+  for (let x = 20; x < canvas.width; x += 44) trace([[x, 0], [x + 60, 240]], "#263f38", 2);
+  for (let y = 16; y < canvas.height; y += 38) trace([[0, y + 32], [640, y]], "#263f38", 2);
+  const points = [[50, 178], [133, 170 - kind * 12], [174, 145], [247, 151], [278, 115], [387, 88 + kind * 7], [410, 75], [565, 49 - kind * 5]];
+  trace(points, "#111e20", 15);
+  trace(points, "#76e5cf", 7);
+  [[points[0], "A"], [points.at(-1), "B"]].forEach(([[x, y], label]) => {
+    ctx.fillStyle = "#dbfff2";
+    ctx.beginPath();
+    ctx.arc(x, y, 15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#142a23";
+    ctx.font = "bold 15px system-ui";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, x, y);
+  });
+  return canvas;
+}
+
+function renderTrips() {
+  const anchor = tripAnchors[tripRange];
+  const fullPeriod = tripRange === "all";
+  const prefixLength = { day: 10, month: 7, year: 4 }[tripRange];
+  const prefix = anchor?.toISOString().slice(0, prefixLength);
+  const matches = tripExamples.filter(([date]) => fullPeriod || date.startsWith(prefix));
+  $("#trip-period").hidden = fullPeriod;
+  if (anchor) {
+    $("#trip-label").textContent = { day: tripDates.format(anchor), month: tripMonths.format(anchor), year: anchor.getUTCFullYear() }[tripRange];
+  }
+  const total = index => matches.reduce((sum, trip) => sum + trip[index], 0);
+  $("#trip-totals").replaceChildren(...[
+    ["Jazdy", matches.length], ["Vzdialenosť", kwh.format(total(4)) + " km"],
+    ["Čas jazdy", Math.floor(total(5) / 60) + " h " + total(5) % 60 + " min"], ["Odhad energie", kwh.format(total(6)) + " kWh"],
+  ].map(([label, amount]) => {
+    const card = element("div");
+    card.append(element("span", null, label), element("strong", null, amount));
+    return card;
+  }));
+  const rows = matches.map(([date, time, from, to, km, minutes, energy, kind]) => {
+    const trip = element("details", "trip-row");
+    const header = element("summary");
+    header.append(element("span", null, from + " → " + to), element("small", null, kwh.format(km) + " km"));
+    const body = element("div", "trip-detail");
+    body.append(element("p", null, [tripDates.format(new Date(date)) + " o " + time, minutes + " min", kwh.format(energy) + " kWh z batérie", kwh.format(energy / km * 100) + " kWh/100 km"].join(" · ")));
+    trip.addEventListener("toggle", () => {
+      if (trip.open && !body.querySelector("canvas")) body.append(demoRoute(kind));
+    });
+    trip.append(header, body);
+    return trip;
+  });
+  $("#trip-list").replaceChildren(...(rows.length ? rows : [element("p", "trip-empty", "V tomto období nie sú ukážkové jazdy.")]));
+}
+
+rangeButtons.forEach(button => button.addEventListener("click", () => {
+  tripRange = button.dataset.tripRange;
+  rangeButtons.forEach(candidate => candidate.setAttribute("aria-pressed", String(candidate === button)));
+  renderTrips();
+}));
+[["#trip-prev", -1], ["#trip-next", 1]].forEach(([selector, step]) => {
+  $(selector).addEventListener("click", () => {
+    const date = tripAnchors[tripRange];
+    if (tripRange === "day") date.setUTCDate(date.getUTCDate() + step);
+    if (tripRange === "month") date.setUTCMonth(date.getUTCMonth() + step);
+    if (tripRange === "year") date.setUTCFullYear(date.getUTCFullYear() + step);
+    renderTrips();
+  });
+});
+const dayBlocks = [
+  ["00–04", 0, 1.8, 0],
+  ["04–08", 0.5, 2.4, 0],
+  ["08–12", 8.2, 6.4, 2.6],
+  ["12–16", 17.4, 12.1, 7.8],
+  ["16–20", 8.7, 4.3, 1.1],
+  ["20–24", 0.1, 2.1, 0],
+];
+const dayKwh = value => kwh.format(value) + " kWh";
+const dayTotal = index => dayBlocks.reduce((sum, block) => sum + block[index], 0);
+$("#energy-totals").replaceChildren(...[
+  ["Vyrobené z FV", dayTotal(1)], ["Dom a Tesla", dayTotal(2)], ["Dom", dayTotal(2) - dayTotal(3)], ["Nabíjanie Tesly", dayTotal(3)],
+].map(([label, amount]) => {
+  const stat = element("div");
+  stat.append(element("span", null, label), element("strong", null, dayKwh(amount)));
+  return stat;
+}));
+const dayPeak = Math.max(...dayBlocks.flatMap(([, pv, load]) => [pv, load]));
+const dayButtons = dayBlocks.map(([label, pv, load, tesla], index) => {
+  const button = element("button");
+  const bars = element("span", "day-block-bars");
+  const values = [pv, load].map((amount, series) => {
+    const bar = element("i", series === 0 ? "day-pv" : "day-load");
+    bar.style.height = (amount / dayPeak * 100) + "%";
+    return bar;
+  });
+  const description = label + " h · FV " + dayKwh(pv) + " · Dom " + dayKwh(load - tesla) + " · Tesla " + dayKwh(tesla);
+  bars.setAttribute("aria-hidden", "true");
+  bars.append(...values);
+  button.type = "button";
+  button.title = description;
+  button.setAttribute("aria-label", description);
+  button.setAttribute("aria-pressed", "false");
+  button.append(bars, element("span", null, label));
+  button.addEventListener("click", () => selectDayBlock(index));
+  return button;
+});
+function selectDayBlock(index) {
+  dayButtons.forEach((button, block) => button.setAttribute("aria-pressed", String(block === index)));
+  $("#energy-block").textContent = dayButtons[index].title;
+}
+$("#energy-bars").append(...dayButtons);
+selectDayBlock(3);
+
+function openDemoSection() {
+  const id = location.hash.slice(1);
+  const box = document.getElementById(id);
+  if (box instanceof HTMLDetailsElement && box.matches(".demo-fold")) box.open = true;
+}
+window.addEventListener("hashchange", openDemoSection);
+openDemoSection();
+renderTrips();
+
 const dialog = $("#photo-dialog");
 document.querySelectorAll("[data-photo]").forEach(button => {
   button.addEventListener("click", () => {
@@ -236,4 +495,132 @@ brief.addEventListener("submit", event => {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
   status.textContent = "Podklady sa stiahli ako textový súbor.";
+});
+
+const energyScenarios = {
+  solar: {
+    pv: 6.40, grid: -.30, tesla: 4.20, battery: .80, house: 1.10,
+    detail: "Tesla nabíja výkonom 4,20 kW iba z fotovoltiky. Prebytok 0,30 kW ide do siete.",
+  },
+  mixed: {
+    pv: 2.60, grid: 4.10, tesla: 5.50, battery: 0, house: 1.20,
+    detail: "Tesla nabíja výkonom 5,50 kW. Z fotovoltiky ide do auta 1,40 kW a zo siete 4,10 kW.",
+  },
+  evening: {
+    pv: 0, grid: .55, tesla: 0, battery: -1.30, house: 1.85,
+    detail: "Dom odoberá 1,85 kW. Batéria dodáva 1,30 kW a sieť pokrýva zostávajúcich 0,55 kW.",
+  },
+};
+const energyMap = $("#flow-map");
+const flowCanvas = energyMap.querySelector("canvas");
+const flowContext = flowCanvas.getContext("2d");
+const flowNumbers = new Intl.NumberFormat("sk-SK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const energyButtons = [...document.querySelectorAll("[data-flow-scenario]")];
+const energyLabels = {
+  pv: watts => watts ? "Vyrába" : "Nevyrába",
+  grid: watts => watts > 0 ? "Odber" : watts < 0 ? "Export" : "Bez toku",
+  tesla: watts => watts ? "Nabíjanie" : "Nenabíja",
+  battery: watts => watts > 0 ? "Nabíja sa" : watts < 0 ? "Vybíja sa" : "V pokoji",
+  house: () => "Spotreba",
+};
+const cableColors = { pv: "#ffc568", grid: "#d0a6fb", tesla: "#68b9ff", battery: "#7ce3b9", house: "#96c9fd" };
+const flowMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let activeEnergy = energyScenarios.solar;
+let cableEndpoints = null;
+let frameRequest = 0;
+let flowInView = false;
+
+function centerInMap(icon, bounds) {
+  const box = icon.getBoundingClientRect();
+  return { x: box.left - bounds.left + box.width / 2, y: box.top - bounds.top + box.height / 2 };
+}
+
+function measureFlow() {
+  if (!flowContext) return;
+  const bounds = flowCanvas.getBoundingClientRect();
+  const scale = Math.min(2, window.devicePixelRatio || 1);
+  flowCanvas.width = Math.round(bounds.width * scale);
+  flowCanvas.height = Math.round(bounds.height * scale);
+  flowContext.setTransform(scale, 0, 0, scale, 0, 0);
+  cableEndpoints = Object.fromEntries([...energyMap.querySelectorAll("[data-flow-node]")].map(node =>
+    [node.dataset.flowNode, centerInMap(node.querySelector("i"), bounds)]
+  ));
+  drawFlow(0);
+}
+
+function cubicCoordinate(start, control1, control2, end, t) {
+  const inverse = 1 - t;
+  return inverse ** 3 * start + 3 * inverse ** 2 * t * control1 + 3 * inverse * t ** 2 * control2 + t ** 3 * end;
+}
+
+function drawFlow(time) {
+  if (!flowContext || !cableEndpoints) return;
+  const context = flowContext;
+  context.clearRect(0, 0, flowCanvas.width, flowCanvas.height);
+  context.lineCap = "round";
+  const hub = cableEndpoints.hub;
+  Object.keys(cableColors).forEach((key, index) => {
+    const power = activeEnergy[key];
+    const inward = key === "pv" || key === "grid" && power > 0 || key === "battery" && power < 0;
+    const node = cableEndpoints[key];
+    const [start, end] = inward ? [node, hub] : [hub, node];
+    const midX = (start.x + end.x) / 2;
+    const color = cableColors[key];
+    context.beginPath();
+    context.moveTo(start.x, start.y);
+    context.bezierCurveTo(midX, start.y, midX, end.y, end.x, end.y);
+    context.strokeStyle = power ? color + "66" : "#54716d55";
+    context.lineWidth = power ? 3.2 : 2;
+    context.stroke();
+    if (!power) return;
+    const speed = 1800 + 800 / Math.max(1, Math.abs(power));
+    const offset = (time / speed + index * .21) % 1;
+    const t = flowMotion.matches ? .52 : offset;
+    const x = cubicCoordinate(start.x, midX, midX, end.x, t);
+    const y = cubicCoordinate(start.y, start.y, end.y, end.y, t);
+    context.beginPath();
+    context.arc(x, y, 4, 0, Math.PI * 2);
+    context.fillStyle = color;
+    context.fill();
+  });
+}
+
+function paintFlowFrame(time) {
+  frameRequest = 0;
+  drawFlow(time);
+  requestFlowFrame();
+}
+
+function requestFlowFrame() {
+  if (flowContext && flowInView && !flowMotion.matches && !document.hidden && !frameRequest) {
+    frameRequest = requestAnimationFrame(paintFlowFrame);
+  }
+}
+
+function selectEnergyScenario(button) {
+  activeEnergy = energyScenarios[button.dataset.flowScenario];
+  energyButtons.forEach(candidate => candidate.setAttribute("aria-pressed", String(candidate === button)));
+  for (const [key, getLabel] of Object.entries(energyLabels)) {
+    const value = activeEnergy[key];
+    const node = energyMap.querySelector('[data-flow-node="' + key + '"]');
+    node.querySelector("strong").textContent = flowNumbers.format(Math.abs(value)) + " kW";
+    node.querySelector("small").textContent = getLabel(value);
+    node.toggleAttribute("data-off", !value);
+  }
+  $("#flow-detail").textContent = activeEnergy.detail;
+  $("#overview-pv").textContent = flowNumbers.format(activeEnergy.pv) + " kW";
+  $("#overview-tesla").textContent = flowNumbers.format(activeEnergy.tesla) + " kW";
+  drawFlow(performance.now());
+}
+
+energyButtons.forEach(button => button.addEventListener("click", () => selectEnergyScenario(button)));
+new ResizeObserver(measureFlow).observe(energyMap);
+new IntersectionObserver(([entry]) => {
+  flowInView = entry.isIntersecting;
+  requestFlowFrame();
+}).observe(energyMap);
+document.addEventListener("visibilitychange", requestFlowFrame);
+flowMotion.addEventListener("change", () => {
+  drawFlow(performance.now());
+  requestFlowFrame();
 });
