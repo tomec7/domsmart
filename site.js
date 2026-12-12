@@ -129,6 +129,7 @@ function renderDevices(restoreFocus) {
     const group = element("details", "demo-fold");
     group.open = open.has(index);
     if (entries.some(([key]) => key === "alarm")) group.id = "demo-alarm";
+    if (mode === "home" && entries.some(([key]) => key === "climate")) group.id = "demo-climate";
     group.addEventListener("toggle", () => {
       if (!group.isConnected) return;
       if (group.open) open.add(index);
@@ -189,15 +190,28 @@ deviceGrid.addEventListener("click", event => {
   renderDevices(key);
 });
 
-$("#apply-scene").addEventListener("click", () => {
+function applyScene() {
   Object.assign(devices, demos[mode].scene);
   renderDevices();
   deviceStatus.textContent = demos[mode].sceneName + " je v ukážke aktívna.";
-});
+}
+
+$("#apply-scene").addEventListener("click", applyScene);
 $("#reset-demo").addEventListener("click", () => {
   Object.assign(devices, demos[mode].initial);
   renderDevices();
   deviceStatus.textContent = "Ukážka je v pôvodnom stave.";
+});
+$("#showcase-office").addEventListener("click", () => {
+  selectDemo($("#demo-office"));
+  applyScene();
+  $("#overview-alarm").closest("a").focus();
+});
+$("#showcase-climate").addEventListener("click", () => {
+  selectDemo($("#demo-home"));
+  const climateGroup = $("#demo-climate");
+  climateGroup.open = true;
+  climateGroup.querySelector("summary").focus();
 });
 selectDemo(tabs[0]);
 

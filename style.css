@@ -114,15 +114,38 @@ img { display: block; max-width: 100%; }
 .quiet { color: #e0eee4; background: none; border: 0; font-size: .86rem; padding: .3rem; text-decoration: underline; text-underline-offset: .22em; }
 .demo-status:empty, .form-status:empty { display: none; }
 .demo-status:not(:empty) { padding-top: .45rem; }
-.gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-top: 1.45rem; }
-.gallery figure { border: 1px solid #45665a; border-radius: 12px; background: #183429; overflow: hidden; }
-.photo-button { background: #192d24; border: 0; display: block; width: 100%; padding: 0; }
+.showcase { margin-top: clamp(2rem,4vw,3.8rem); }
+.showcase > h3 { font-size: clamp(1.75rem,3vw,2.7rem); margin-bottom: 1.1rem; text-wrap: balance; }
+.showcase-feature, .showcase-story { border: 1px solid #44695a; border-radius: 15px; overflow: hidden; background: #19372e; }
+.showcase-feature { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); background: linear-gradient(130deg,#204638,#122b24); }
+.showcase-copy { padding: clamp(1.1rem,3.2vw,2.5rem); }
+.showcase-category { color: #b7ead0; font-size: .85rem; font-weight: 800; margin-bottom: .6rem; }
+.showcase-feature h4 { font-size: clamp(1.85rem,3.7vw,3.45rem); text-wrap: balance; }
+.showcase-copy > p:not(.showcase-category) { color: #d3e6dc; margin-block: .72rem .95rem; max-width: 46ch; }
+.showcase-outcomes { color: #e4f8e9; margin: 0 0 1.2rem; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; list-style: none; }
+.showcase-outcomes li { border-top: 1px solid #618375; padding-top: .48rem; display: grid; line-height: 1.4; }
+.showcase-outcomes span { color: #c1dace; font-size: .84rem; }
+.showcase-outcomes strong { font-size: 1rem; }
+.showcase-office, .showcase-screen { position: relative; min-width: 0; }
+.photo-button { background: #202420; border: 0; display: block; width: 100%; padding: 0; }
 .photo-button:focus-visible { outline-offset: -4px; }
-.photo-button img { width: 100%; aspect-ratio: 1.7; object-fit: cover; }
-.photo-button[data-photo="ha-energia.jpg"] img, .photo-button[data-photo="ha-klima.jpg"] img { object-fit: contain; background: #202420; }
-.gallery figcaption { padding: .62rem .8rem; line-height: 1.34; }
-.gallery figcaption strong, .gallery figcaption span { display: block; }
-.gallery figcaption span { color: var(--night-muted); margin-top: .2rem; font-size: .84rem; }
+.showcase-office .photo-button { position: absolute; inset: 0; }
+.showcase-office img { width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
+.showcase-office figcaption { position: absolute; right: .65rem; bottom: .65rem; color: white; background: #112a23ed; padding: .23rem .55rem; border-radius: 5px; font-size: .8rem; pointer-events: none; }
+.showcase-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; margin-top: .9rem; }
+.showcase-story { display: grid; grid-template-rows: 1fr auto; }
+.showcase-story .showcase-copy { padding: clamp(1rem,2.5vw,1.6rem); }
+.showcase-story h4 { font-size: clamp(1.35rem,2.6vw,1.95rem); }
+.showcase-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; color: #b7efd1; font-weight: 800; text-decoration: underline; text-underline-offset: .24em; text-align: left; }
+.showcase-link:hover { color: white; }
+.showcase-screen { padding: 0 .7rem .55rem; }
+.showcase-screen .photo-button { overflow: hidden; border: 1px solid #425f55; border-radius: 9px; }
+.showcase-screen img { width: 100%; aspect-ratio: 2; object-fit: contain; }
+.showcase-screen figcaption { color: #b8d3c7; font-size: .81rem; padding: .3rem .15rem 0; }
+@media (max-width: 680px) {
+  .showcase-feature, .showcase-grid { grid-template-columns: minmax(0,1fr); }
+  .showcase-office { aspect-ratio: 1.75; }
+}
 .catalog { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
 .catalog article { border: 1px solid var(--line); background: #fbfdfb; padding: 1.05rem 1.15rem; border-radius: 12px; }
 .catalog h3 { font-size: 1.22rem; margin-bottom: .44rem; }
@@ -231,11 +254,10 @@ dialog figcaption { text-align: center; padding-top: .45rem; }
   .use-case > img, .case-visual { aspect-ratio: 2.5; }
 }
 @media (max-width: 520px) {
-  .audience, .gallery { grid-template-columns: 1fr; }
+  .audience { grid-template-columns: 1fr; }
   .device-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .console-header, .console-footer, .preset-row { flex-wrap: wrap; }
   .catalog { grid-template-columns: minmax(0,1fr); }
-  .gallery { gap: .65rem; }
   .section h2 { font-size: clamp(2.05rem,7.8vw,3rem); }
 }
 @media (max-width: 350px) {

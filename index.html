@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://tomec7.github.io/smart-dom-servis/tablet-dashboard.jpg">
   <meta name="theme-color" content="#f5f7f3">
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5" defer></script>
 </head>
 <body id="hore">
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -123,11 +123,54 @@
           <div id="trip-list"></div>
         </div>
       </details>
-      <div class="gallery">
-        <figure><button class="photo-button" type="button" data-photo="ha-energia.jpg" data-caption="Tok energie · výrez z reálneho Home Assistanta"><img src="ha-energia.jpg" alt="Tok energie medzi fotovoltikou, distribučnou sieťou, domom a Teslou" loading="lazy"></button><figcaption><strong>Tok energie</strong><span>Výrez z reálneho Home Assistanta</span></figcaption></figure>
-        <figure><button class="photo-button" type="button" data-photo="ha-klima.jpg" data-caption="FV režim klímy · výrez z reálneho Home Assistanta"><img src="ha-klima.jpg" alt="Prepínače režimu klímy a automatizácií fotovoltiky v Home Assistante" loading="lazy"></button><figcaption><strong>Riadenie klímy</strong><span>Výrez z reálneho Home Assistanta</span></figcaption></figure>
-        <figure><button class="photo-button" type="button" data-photo="office-lighting.jpg" data-caption="Zónové osvetlenie prevádzky · vizualizácia"><img src="office-lighting.jpg" alt="Kancelária s oddelene osvetlenými zónami za presklenou stenou" loading="lazy"></button><figcaption><strong>Svetlá podľa obsadenosti</strong><span>Zónové osvetlenie prevádzky · vizualizácia</span></figcaption></figure>
-      </div>
+      <section class="showcase" id="automatizacie-v-praxi" aria-labelledby="showcase-title">
+        <h3 id="showcase-title">Čo môže Home Assistant robiť za vás</h3>
+
+        <article class="showcase-feature">
+          <div class="showcase-copy">
+            <p class="showcase-category">Firma · scéna Zatvorenie</p>
+            <h4>Po zatvorení stačí jedna scéna</h4>
+            <p>Svetlá predajne a skladu zhasnú, klíma prejde na 17 °C a alarm začne strážiť.</p>
+            <ul class="showcase-outcomes" aria-label="Stav po spustení scény">
+              <li><span>Svetlá</span><strong>Vypnuté</strong></li>
+              <li><span>Klíma</span><strong>17 °C</strong></li>
+              <li><span>Alarm</span><strong>Stráži</strong></li>
+            </ul>
+            <button type="button" class="button button-light" id="showcase-office">Vyskúšať scénu Zatvorenie</button>
+          </div>
+          <figure class="showcase-office">
+            <button class="photo-button" type="button" data-photo="office-lighting.jpg" data-caption="Zónové osvetlenie prevádzky · vizualizácia" aria-label="Zväčšiť vizualizáciu osvetlenia prevádzky"><img src="office-lighting.jpg" alt="Recepcia a kancelária s oddelene osvetlenými zónami" loading="lazy"></button>
+            <figcaption>Vizualizácia prevádzky</figcaption>
+          </figure>
+        </article>
+
+        <div class="showcase-grid">
+          <article class="showcase-story">
+            <div class="showcase-copy">
+              <p class="showcase-category">Domácnosť · fotovoltika</p>
+              <h4>Odkiaľ sa nabíja auto?</h4>
+              <p>V animácii prepnete medzi slnečným dňom a kombinovaným nabíjaním. Uvidíte výkon z fotovoltiky aj zo siete.</p>
+              <a class="showcase-link" href="#tok-energie">Vyskúšať tok energie</a>
+            </div>
+            <figure class="showcase-screen">
+              <button class="photo-button" type="button" data-photo="ha-energia.jpg" data-caption="Tok energie · výrez z reálneho Home Assistanta" aria-label="Zväčšiť výrez toku energie"><img src="ha-energia.jpg" alt="Tok energie medzi fotovoltikou, distribučnou sieťou, domom a Teslou" loading="lazy"></button>
+              <figcaption>Výrez z Home Assistanta</figcaption>
+            </figure>
+          </article>
+          <article class="showcase-story">
+            <div class="showcase-copy">
+              <p class="showcase-category">Domácnosť · tepelný komfort</p>
+              <h4>Klíma podľa výkonu fotovoltiky</h4>
+              <p>Pri dostatočnej výrobe môže FV režim zapnúť chladenie. V deme si môžete ručne vyskúšať nastavenie teploty.</p>
+              <button type="button" class="showcase-link" id="showcase-climate">Vyskúšať ovládanie klímy</button>
+            </div>
+            <figure class="showcase-screen">
+              <button class="photo-button" type="button" data-photo="ha-klima.jpg" data-caption="FV režim klímy · výrez z reálneho Home Assistanta" aria-label="Zväčšiť výrez nastavení klímy"><img src="ha-klima.jpg" alt="Prepínače FV režimu klímy, kúrenia a chladenia" loading="lazy"></button>
+              <figcaption>Výrez z Home Assistanta</figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
     </div>
   </section>
 
