@@ -1,55 +1,69 @@
 "use strict";
 
+const pageLocale = document.documentElement.lang === "en" ? "en-IE" : "sk-SK";
+const translate = text => window.domSmartEnglish?.messages[text] ?? text;
+
+function updateLanguageLinks() {
+  const section = location.hash;
+  document.querySelectorAll(".language-switch a").forEach(link => {
+    const target = new URL(link.href);
+    target.hash = section;
+    link.href = target.pathname + target.hash;
+  });
+}
+window.addEventListener("hashchange", updateLanguageLinks);
+updateLanguageLinks();
+
 const demos = {
   home: {
-    title: "Domácnosť",
+    title: translate("Domácnosť"),
     initial: { lights: true, kitchen: false, climate: true, temperature: 22, shades: 70, media: false, alarm: false, socket: true, desk: false, watering: false, lawn: false },
     scene: { lights: false, kitchen: false, climate: true, temperature: 18, shades: 0, media: false, alarm: true, socket: false, desk: false, watering: false, lawn: false },
-    sceneName: "Scéna Odchod",
-    description: "Zhasne svetlá, vypne zásuvky a médiá, stiahne žalúzie, nastaví klimatizáciu na 18 °C a zapne alarm.",
+    sceneName: translate("Scéna Odchod"),
+    description: translate("Zhasne svetlá, vypne zásuvky a médiá, stiahne žalúzie, nastaví klimatizáciu na 18 °C a zapne alarm."),
     groups: [
-      ["Svetlá a zásuvky", "4 ovládače", [
-        ["lights", "☀", "Svetlo v obývačke", "Osvetlenie", "Zapnuté", "Vypnuté"],
-        ["kitchen", "☀", "Kuchynské svetlo", "Osvetlenie", "Zapnuté", "Vypnuté"],
-        ["socket", "ϟ", "Zásuvka v obývačke", "Spotrebiče", "Zapnutá", "Vypnutá"],
-        ["desk", "ϟ", "Zásuvka pri stole", "Pracovňa", "Zapnutá", "Vypnutá"],
+      [translate("Svetlá a zásuvky"), translate("4 ovládače"), [
+        ["lights", "☀", translate("Svetlo v obývačke"), translate("Osvetlenie"), translate("Zapnuté"), translate("Vypnuté")],
+        ["kitchen", "☀", translate("Kuchynské svetlo"), translate("Osvetlenie"), translate("Zapnuté"), translate("Vypnuté")],
+        ["socket", "ϟ", translate("Zásuvka v obývačke"), translate("Spotrebiče"), translate("Zapnutá"), translate("Vypnutá")],
+        ["desk", "ϟ", translate("Zásuvka pri stole"), translate("Pracovňa"), translate("Zapnutá"), translate("Vypnutá")],
       ]],
-      ["Klimatizácia, žalúzie a médiá", "Teplota a tienenie", [
-        ["climate", "°C", "Klimatizácia", "Obývačka", "Aktívna", "Vypnutá"],
-        ["shades", "▤", "Žalúzie", "Poloha 0–100 %"],
-        ["media", "▶", "TV a audio", "Obývačka", "Zapnuté", "Vypnuté"],
-        ["sensors", "CO₂", "Kvalita vzduchu", "Senzor v izbe", "620 ppm"],
+      [translate("Klimatizácia, žalúzie a médiá"), translate("Teplota a tienenie"), [
+        ["climate", "°C", translate("Klimatizácia"), translate("Obývačka"), translate("Aktívna"), translate("Vypnutá")],
+        ["shades", "▤", translate("Žalúzie"), translate("Poloha 0–100 %")],
+        ["media", "▶", translate("TV a audio"), translate("Obývačka"), translate("Zapnuté"), translate("Vypnuté")],
+        ["sensors", "CO₂", translate("Kvalita vzduchu"), translate("Senzor v izbe"), "620 ppm"],
       ]],
-      ["Alarm a závlaha", "Stráženie a zóny záhrady", [
-        ["alarm", "♢", "Alarm", "Režim domu", "Stráži", "Vypnutý"],
-        ["watering", "◉", "Záhon", "Závlaha · zóna A", "Polieva", "Vypnutá"],
-        ["lawn", "◉", "Trávnik", "Závlaha · zóna B", "Polieva", "Vypnutá"],
-        ["vacuum", "◎", "Robotický vysávač", "Stav robota", "V doku"],
+      [translate("Alarm a závlaha"), translate("Stráženie a zóny záhrady"), [
+        ["alarm", "♢", "Alarm", translate("Režim domu"), translate("Stráži"), translate("Vypnutý")],
+        ["watering", "◉", translate("Záhon"), translate("Závlaha · zóna A"), translate("Polieva"), translate("Vypnutá")],
+        ["lawn", "◉", translate("Trávnik"), translate("Závlaha · zóna B"), translate("Polieva"), translate("Vypnutá")],
+        ["vacuum", "◎", translate("Robotický vysávač"), translate("Stav robota"), translate("V doku")],
       ]],
     ],
   },
   office: {
-    title: "Firma",
+    title: translate("Firma"),
     initial: { lights: true, kitchen: true, climate: true, temperature: 22, shades: 45, media: true, alarm: false },
     scene: { lights: false, kitchen: false, climate: true, temperature: 17, shades: 0, media: false, alarm: true },
-    sceneName: "Scéna Zatvorenie",
-    description: "Zhasne svetlá, vypne obrazovku, zatiahne žalúzie, nastaví klimatizáciu na 17 °C a zapne alarm.",
+    sceneName: translate("Scéna Zatvorenie"),
+    description: translate("Zhasne svetlá, vypne obrazovku, zatiahne žalúzie, nastaví klimatizáciu na 17 °C a zapne alarm."),
     groups: [
-      ["Prevádzka", "Svetlá, klimatizácia a alarm", [
-        ["lights", "☀", "Svetlá predajne", "Osvetlenie", "Zapnuté", "Vypnuté"],
-        ["kitchen", "☀", "Svetlá skladu", "Osvetlenie", "Zapnuté", "Vypnuté"],
-        ["climate", "°C", "Klimatizácia", "Otvorená kancelária", "Aktívna", "Vypnutá"],
-        ["shades", "▤", "Žalúzie", "Poloha 0–100 %"],
-        ["media", "▶", "Obrazovka", "Recepcia", "Zapnutá", "Vypnutá"],
-        ["alarm", "♢", "Alarm", "Režim prevádzky", "Stráži", "Vypnutý"],
+      [translate("Prevádzka"), translate("Svetlá, klimatizácia a alarm"), [
+        ["lights", "☀", translate("Svetlá predajne"), translate("Osvetlenie"), translate("Zapnuté"), translate("Vypnuté")],
+        ["kitchen", "☀", translate("Svetlá skladu"), translate("Osvetlenie"), translate("Zapnuté"), translate("Vypnuté")],
+        ["climate", "°C", translate("Klimatizácia"), translate("Otvorená kancelária"), translate("Aktívna"), translate("Vypnutá")],
+        ["shades", "▤", translate("Žalúzie"), translate("Poloha 0–100 %")],
+        ["media", "▶", translate("Obrazovka"), translate("Recepcia"), translate("Zapnutá"), translate("Vypnutá")],
+        ["alarm", "♢", "Alarm", translate("Režim prevádzky"), translate("Stráži"), translate("Vypnutý")],
       ]],
-      ["Technika a senzory", "Sieť, tlač a zálohy", [
-        ["printer", "IP", "Tlačiareň", "Toner", "18 %"],
-        ["server", "IT", "Server", "Posledná záloha", "Úspešná"],
-        ["computer", "PC", "Počítač", "Stav siete", "Dostupný"],
-        ["sensors", "CO₂", "Kvalita vzduchu", "Otvorená kancelária", "720 ppm"],
-        ["network", "SI", "Sieť", "DNS a dostupnosť", "Bez výpadku"],
-        ["charger", "EV", "Firemné nabíjanie", "Aktívne nabíjačky", "2 zo 4"],
+      [translate("Technika a senzory"), translate("Sieť, tlač a zálohy"), [
+        ["printer", "IP", translate("Tlačiareň"), "Toner", "18 %"],
+        ["server", "IT", "Server", translate("Posledná záloha"), translate("Úspešná")],
+        ["computer", "PC", translate("Počítač"), translate("Stav siete"), translate("Dostupný")],
+        ["sensors", "CO₂", translate("Kvalita vzduchu"), translate("Otvorená kancelária"), "720 ppm"],
+        ["network", translate("SI"), translate("Sieť"), translate("DNS a dostupnosť"), translate("Bez výpadku")],
+        ["charger", "EV", translate("Firemné nabíjanie"), translate("Aktívne nabíjačky"), translate("2 zo 4")],
       ]],
     ],
   },
@@ -101,8 +115,8 @@ function renderDevice([key, icon, name, subtitle, on, off]) {
   card.append(symbol, element("h4", null, name), element("p", null, subtitle), bottom);
   if (key === "climate" && devices.climate) {
     const stepper = element("div", "stepper");
-    stepper.append(control("temperature-down", "Znížiť teplotu klimatizácie", "−", "device-button"),
-      control("temperature-up", "Zvýšiť teplotu klimatizácie", "+", "device-button"));
+    stepper.append(control("temperature-down", translate("Znížiť teplotu klimatizácie"), "−", "device-button"),
+      control("temperature-up", translate("Zvýšiť teplotu klimatizácie"), "+", "device-button"));
     card.append(stepper);
   }
   if (key === "shades") {
@@ -111,7 +125,7 @@ function renderDevice([key, icon, name, subtitle, on, off]) {
     slider.min = "0";
     slider.max = "100";
     slider.value = devices.shades;
-    slider.setAttribute("aria-label", "Poloha žalúzií");
+    slider.setAttribute("aria-label", translate("Poloha žalúzií"));
     slider.addEventListener("input", () => {
       devices.shades = slider.valueAsNumber;
       bottom.firstChild.textContent = devices.shades + " %";
@@ -142,7 +156,7 @@ function renderDevices(restoreFocus) {
     group.append(label, cards);
     return group;
   }));
-  $("#overview-alarm").textContent = devices.alarm ? "Stráži" : "Vypnutý";
+  $("#overview-alarm").textContent = devices.alarm ? translate("Stráži") : translate("Vypnutý");
   if (restoreFocus) {
     [...deviceGrid.querySelectorAll("button")].find(button => button.dataset.control === restoreFocus)?.focus();
   }
@@ -181,7 +195,7 @@ deviceGrid.addEventListener("click", event => {
   const key = button.dataset.control;
   if (key.startsWith("temperature-")) {
     devices.temperature = Math.max(16, Math.min(28, devices.temperature + (key === "temperature-up" ? 1 : -1)));
-    deviceStatus.textContent = "Nastavená teplota " + devices.temperature + " °C.";
+    deviceStatus.textContent = translate("Nastavená teplota ") + devices.temperature + " °C.";
   } else {
     devices[key] = !devices[key];
     const [, , name, , on, off] = demos[mode].groups.flatMap(group => group[2]).find(device => device[0] === key);
@@ -193,14 +207,14 @@ deviceGrid.addEventListener("click", event => {
 function applyScene() {
   Object.assign(devices, demos[mode].scene);
   renderDevices();
-  deviceStatus.textContent = demos[mode].sceneName + " je v ukážke aktívna.";
+  deviceStatus.textContent = demos[mode].sceneName + translate(" je v ukážke aktívna.");
 }
 
 $("#apply-scene").addEventListener("click", applyScene);
 $("#reset-demo").addEventListener("click", () => {
   Object.assign(devices, demos[mode].initial);
   renderDevices();
-  deviceStatus.textContent = "Ukážka je v pôvodnom stave.";
+  deviceStatus.textContent = translate("Ukážka je v pôvodnom stave.");
 });
 $("#showcase-office").addEventListener("click", () => {
   selectDemo($("#demo-office"));
@@ -220,8 +234,8 @@ const presets = {
   home: [.25, 2, 320, .20, 5000, 7, .15, 3000, 35, .20, .06],
 };
 const fields = ["lightPower", "lightHours", "days", "electric", "heating", "heatPercent", "heatPrice", "ev", "evPercent", "evBefore", "evAfter"];
-const euro = new Intl.NumberFormat("sk-SK", { style: "currency", currency: "EUR" });
-const kwh = new Intl.NumberFormat("sk-SK", { maximumFractionDigits: 1 });
+const euro = new Intl.NumberFormat(pageLocale, { style: "currency", currency: "EUR" });
+const kwh = new Intl.NumberFormat(pageLocale, { maximumFractionDigits: 1 });
 const calculator = $("#calculator");
 const presetButtons = [...document.querySelectorAll("[data-preset]")];
 
@@ -230,7 +244,7 @@ function computeSavings() {
   const valid = inputs.every(input => input.validity.valid && Number.isFinite(input.valueAsNumber));
   if (!valid) {
     ["#savings-total", "#out-light", "#out-heat", "#out-ev"].forEach(selector => { $(selector).textContent = "—"; });
-    $("#energy-note").textContent = "Skontrolujte zadané hodnoty. Percentá musia byť od 0 do 100 a deň má najviac 24 hodín.";
+    $("#energy-note").textContent = translate("Skontrolujte zadané hodnoty. Percentá musia byť od 0 do 100 a deň má najviac 24 hodín.");
     return;
   }
   const [power, hours, days, electric, heating, heatPercent, heatPrice, ev, evPercent, evBefore, evAfter] = inputs.map(input => input.valueAsNumber);
@@ -243,8 +257,8 @@ function computeSavings() {
     $(selector).textContent = euro.format(estimates[index] / 100);
   });
   $("#savings-total").textContent = euro.format(estimates.reduce((sum, amount) => sum + amount, 0) / 100);
-  $("#energy-note").textContent = "Svetlá a kúrenie spolu ušetria približne " + kwh.format(lightEnergy + heatEnergy)
-    + " kWh ročne. Pri nabíjaní sa presunie " + kwh.format(evShift) + " kWh a zmení sa cena za energiu.";
+  $("#energy-note").textContent = translate("Svetlá a kúrenie spolu ušetria približne ") + kwh.format(lightEnergy + heatEnergy)
+    + translate(" kWh ročne. Pri nabíjaní sa presunie ") + kwh.format(evShift) + translate(" kWh a zmení sa cena za energiu.");
 }
 
 calculator.addEventListener("submit", event => event.preventDefault());
@@ -262,8 +276,8 @@ presetButtons.forEach(button => {
 computeSavings();
 
 const cameras = {
-  entrance: { name: "Vstup", image: "smart-home.jpg", alt: "Ilustračný pohľad na exteriér domu", active: true },
-  interior: { name: "Interiér", image: "office-lighting.jpg", alt: "Ilustračný pohľad do interiéru", active: true },
+  entrance: { name: translate("Vstup"), image: "/smart-home.jpg", alt: translate("Ilustračný pohľad na exteriér domu"), active: true },
+  interior: { name: translate("Interiér"), image: "/office-lighting.jpg", alt: translate("Ilustračný pohľad do interiéru"), active: true },
 };
 let selectedCamera = "entrance";
 let motionTimeout;
@@ -278,8 +292,8 @@ function renderCamera() {
   image.hidden = !camera.active;
   view.classList.remove("motion");
   $("#camera-name").textContent = camera.name;
-  $("#camera-feedback").textContent = camera.active ? "Bez pohybu" : "Náhľad vypnutý";
-  $("#camera-power").textContent = camera.active ? "Vypnúť náhľad" : "Zapnúť náhľad";
+  $("#camera-feedback").textContent = camera.active ? translate("Bez pohybu") : translate("Náhľad vypnutý");
+  $("#camera-power").textContent = camera.active ? translate("Vypnúť náhľad") : translate("Zapnúť náhľad");
   $("#camera-power").setAttribute("aria-pressed", String(camera.active));
   $("#camera-motion").disabled = !camera.active;
   cameraButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.camera === selectedCamera)));
@@ -289,20 +303,20 @@ cameraButtons.forEach(button => button.addEventListener("click", () => {
   clearTimeout(motionTimeout);
   selectedCamera = button.dataset.camera;
   renderCamera();
-  $("#camera-event").textContent = "Vybraná kamera " + cameras[selectedCamera].name.toLowerCase() + ".";
+  $("#camera-event").textContent = translate("Vybraná kamera ") + cameras[selectedCamera].name.toLowerCase() + ".";
 }));
 $("#camera-power").addEventListener("click", () => {
   clearTimeout(motionTimeout);
   const camera = cameras[selectedCamera];
   camera.active = !camera.active;
   renderCamera();
-  $("#camera-event").textContent = camera.active ? "Náhľad je zapnutý." : "Náhľad je vypnutý.";
+  $("#camera-event").textContent = camera.active ? translate("Náhľad je zapnutý.") : translate("Náhľad je vypnutý.");
 });
 $("#camera-motion").addEventListener("click", () => {
   clearTimeout(motionTimeout);
   $("#camera-view").classList.add("motion");
-  $("#camera-feedback").textContent = "Zachytený pohyb";
-  $("#camera-event").textContent = "Zachytený pohyb · " + cameras[selectedCamera].name + (devices.alarm ? " · Alarm v deme upozornil." : " · Alarm je vypnutý.");
+  $("#camera-feedback").textContent = translate("Zachytený pohyb");
+  $("#camera-event").textContent = translate("Zachytený pohyb · ") + cameras[selectedCamera].name + (devices.alarm ? translate(" · Alarm v deme upozornil.") : translate(" · Alarm je vypnutý."));
   motionTimeout = setTimeout(renderCamera, 4800);
 });
 $("#reset-demo").addEventListener("click", () => {
@@ -310,22 +324,22 @@ $("#reset-demo").addEventListener("click", () => {
   Object.values(cameras).forEach(camera => { camera.active = true; });
   selectedCamera = "entrance";
   renderCamera();
-  $("#camera-event").textContent = "Pripravené na simuláciu.";
+  $("#camera-event").textContent = translate("Pripravené na simuláciu.");
 });
 
 const tripExamples = [
-  ["2026-12-12", "14:20", "Domov", "Nákupná zóna", 17.4, 25, 2.8, 1],
-  ["2026-12-12", "09:05", "Športovisko", "Domov", 22.8, 32, 3.9, 2],
-  ["2026-12-12", "07:55", "Domov", "Športovisko", 23.1, 33, 4.1, 3],
-  ["2026-12-09", "17:47", "Kancelária", "Domov", 34.6, 43, 6.1, 1],
-  ["2026-12-09", "07:40", "Domov", "Kancelária", 34.3, 41, 5.7, 2],
-  ["2026-11-27", "16:12", "Návšteva", "Domov", 71.8, 61, 12.4, 3],
-  ["2026-11-27", "10:28", "Domov", "Návšteva", 72.1, 65, 12.8, 1],
-  ["2026-10-04", "08:40", "Domov", "Výlet", 134.5, 116, 22.1, 2],
-  ["2025-12-19", "12:02", "Domov", "Servis", 58.2, 60, 10.1, 3],
+  ["2026-12-12", "14:20", translate("Domov"), translate("Nákupná zóna"), 17.4, 25, 2.8, 1],
+  ["2026-12-12", "09:05", translate("Športovisko"), translate("Domov"), 22.8, 32, 3.9, 2],
+  ["2026-12-12", "07:55", translate("Domov"), translate("Športovisko"), 23.1, 33, 4.1, 3],
+  ["2026-12-09", "17:47", translate("Kancelária"), translate("Domov"), 34.6, 43, 6.1, 1],
+  ["2026-12-09", "07:40", translate("Domov"), translate("Kancelária"), 34.3, 41, 5.7, 2],
+  ["2026-11-27", "16:12", translate("Návšteva"), translate("Domov"), 71.8, 61, 12.4, 3],
+  ["2026-11-27", "10:28", translate("Domov"), translate("Návšteva"), 72.1, 65, 12.8, 1],
+  ["2026-10-04", "08:40", translate("Domov"), translate("Výlet"), 134.5, 116, 22.1, 2],
+  ["2025-12-19", "12:02", translate("Domov"), translate("Servis"), 58.2, 60, 10.1, 3],
 ];
-const tripDates = new Intl.DateTimeFormat("sk-SK", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" });
-const tripMonths = new Intl.DateTimeFormat("sk-SK", { month: "long", year: "numeric", timeZone: "UTC" });
+const tripDates = new Intl.DateTimeFormat(pageLocale, { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" });
+const tripMonths = new Intl.DateTimeFormat(pageLocale, { month: "long", year: "numeric", timeZone: "UTC" });
 const rangeButtons = [...document.querySelectorAll("[data-trip-range]")];
 const tripAnchors = { day: new Date("2026-12-12"), month: new Date("2026-12-01"), year: new Date("2026-01-01") };
 let tripRange = "month";
@@ -335,7 +349,7 @@ function demoRoute(kind) {
   canvas.width = 640;
   canvas.height = 240;
   canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", "Schéma modelovej trasy od štartu po cieľ");
+  canvas.setAttribute("aria-label", translate("Schéma modelovej trasy od štartu po cieľ"));
   const ctx = canvas.getContext("2d");
   const trace = (points, color, width) => {
     ctx.beginPath();
@@ -380,8 +394,8 @@ function renderTrips() {
   }
   const total = index => matches.reduce((sum, trip) => sum + trip[index], 0);
   $("#trip-totals").replaceChildren(...[
-    ["Jazdy", matches.length], ["Vzdialenosť", kwh.format(total(4)) + " km"],
-    ["Čas jazdy", Math.floor(total(5) / 60) + " h " + total(5) % 60 + " min"], ["Odhad energie", kwh.format(total(6)) + " kWh"],
+    [translate("Jazdy"), matches.length], [translate("Vzdialenosť"), kwh.format(total(4)) + " km"],
+    [translate("Čas jazdy"), Math.floor(total(5) / 60) + " h " + total(5) % 60 + " min"], [translate("Odhad energie"), kwh.format(total(6)) + " kWh"],
   ].map(([label, amount]) => {
     const card = element("div");
     card.append(element("span", null, label), element("strong", null, amount));
@@ -392,14 +406,14 @@ function renderTrips() {
     const header = element("summary");
     header.append(element("span", null, from + " → " + to), element("small", null, kwh.format(km) + " km"));
     const body = element("div", "trip-detail");
-    body.append(element("p", null, [tripDates.format(new Date(date)) + " o " + time, minutes + " min", kwh.format(energy) + " kWh z batérie", kwh.format(energy / km * 100) + " kWh/100 km"].join(" · ")));
+    body.append(element("p", null, [tripDates.format(new Date(date)) + translate(" o ") + time, minutes + " min", kwh.format(energy) + translate(" kWh z batérie"), kwh.format(energy / km * 100) + " kWh/100 km"].join(" · ")));
     trip.addEventListener("toggle", () => {
       if (trip.open && !body.querySelector("canvas")) body.append(demoRoute(kind));
     });
     trip.append(header, body);
     return trip;
   });
-  $("#trip-list").replaceChildren(...(rows.length ? rows : [element("p", "trip-empty", "V tomto období nie sú ukážkové jazdy.")]));
+  $("#trip-list").replaceChildren(...(rows.length ? rows : [element("p", "trip-empty", translate("V tomto období nie sú ukážkové jazdy."))]));
 }
 
 rangeButtons.forEach(button => button.addEventListener("click", () => {
@@ -427,7 +441,7 @@ const dayBlocks = [
 const dayKwh = value => kwh.format(value) + " kWh";
 const dayTotal = index => dayBlocks.reduce((sum, block) => sum + block[index], 0);
 $("#energy-totals").replaceChildren(...[
-  ["Vyrobené z FV", dayTotal(1)], ["Dom a Tesla", dayTotal(2)], ["Dom", dayTotal(2) - dayTotal(3)], ["Nabíjanie Tesly", dayTotal(3)],
+  [translate("Vyrobené z FV"), dayTotal(1)], [translate("Dom a Tesla"), dayTotal(2)], [translate("Dom"), dayTotal(2) - dayTotal(3)], [translate("Nabíjanie Tesly"), dayTotal(3)],
 ].map(([label, amount]) => {
   const stat = element("div");
   stat.append(element("span", null, label), element("strong", null, dayKwh(amount)));
@@ -442,7 +456,7 @@ const dayButtons = dayBlocks.map(([label, pv, load, tesla], index) => {
     bar.style.height = (amount / dayPeak * 100) + "%";
     return bar;
   });
-  const description = label + " h · FV " + dayKwh(pv) + " · Dom " + dayKwh(load - tesla) + " · Tesla " + dayKwh(tesla);
+  const description = label + translate(" h · FV ") + dayKwh(pv) + translate(" · Dom ") + dayKwh(load - tesla) + " · Tesla " + dayKwh(tesla);
   bars.setAttribute("aria-hidden", "true");
   bars.append(...values);
   button.type = "button";
@@ -498,11 +512,12 @@ brief.addEventListener("submit", async event => {
   const description = String(values.get("description")).trim();
   const status = $("#form-status");
   if (!description) {
-    status.textContent = "Napíšte krátky opis toho, čo potrebujete.";
+    status.textContent = translate("Napíšte krátky opis toho, čo potrebujete.");
     brief.elements.namedItem("description").focus();
     return;
   }
-  const offer = values.get("offer");
+  const offer = brief.elements.namedItem("offer").selectedOptions[0].textContent;
+  const space = brief.elements.namedItem("space").selectedOptions[0].textContent;
   const email = values.get("email");
   const payload = new URLSearchParams({
     _subject: "DomSmart – " + offer,
@@ -510,12 +525,12 @@ brief.addEventListener("submit", async event => {
     _replyto: email,
     _captcha: "false",
     _honey: values.get("_honey"),
-    "Typ priestoru": values.get("space"),
-    "Služba": offer,
-    "Opis dopytu": description,
+    [translate("Typ priestoru")]: space,
+    [translate("Služba")]: offer,
+    [translate("Opis dopytu")]: description,
   });
   briefSubmit.disabled = true;
-  status.textContent = "Odosielame dopyt…";
+  status.textContent = translate("Odosielame dopyt…");
   try {
     const response = await fetch("https://formsubmit.co/ajax/" + contactAddress, {
       method: "POST",
@@ -523,11 +538,11 @@ brief.addEventListener("submit", async event => {
       body: payload,
     });
     const data = await response.json();
-    if (!response.ok || ![true, "true"].includes(data.success)) throw new Error("Odoslanie zlyhalo");
+    if (!response.ok || ![true, "true"].includes(data.success)) throw new Error(translate("Odoslanie zlyhalo"));
     brief.reset();
-    status.textContent = "Dopyt bol odoslaný. Odpovieme na e-mail, ktorý ste uviedli.";
+    status.textContent = translate("Dopyt bol odoslaný. Odpovieme na e-mail, ktorý ste uviedli.");
   } catch {
-    status.textContent = "Dopyt sa nepodarilo odoslať. Skúste znova alebo použite kontaktný e-mail.";
+    status.textContent = translate("Dopyt sa nepodarilo odoslať. Skúste znova alebo použite kontaktný e-mail.");
   } finally {
     briefSubmit.disabled = false;
   }
@@ -536,28 +551,28 @@ brief.addEventListener("submit", async event => {
 const energyScenarios = {
   solar: {
     pv: 6.40, grid: -.30, tesla: 4.20, battery: .80, house: 1.10,
-    detail: "Tesla nabíja výkonom 4,20 kW iba z fotovoltiky. Prebytok 0,30 kW ide do siete.",
+    detail: translate("Tesla nabíja výkonom 4,20 kW iba z fotovoltiky. Prebytok 0,30 kW ide do siete."),
   },
   mixed: {
     pv: 2.60, grid: 4.10, tesla: 5.50, battery: 0, house: 1.20,
-    detail: "Tesla nabíja výkonom 5,50 kW. Z fotovoltiky ide do auta 1,40 kW a zo siete 4,10 kW.",
+    detail: translate("Tesla nabíja výkonom 5,50 kW. Z fotovoltiky ide do auta 1,40 kW a zo siete 4,10 kW."),
   },
   evening: {
     pv: 0, grid: .55, tesla: 0, battery: -1.30, house: 1.85,
-    detail: "Dom odoberá 1,85 kW. Batéria dodáva 1,30 kW a sieť pokrýva zostávajúcich 0,55 kW.",
+    detail: translate("Dom odoberá 1,85 kW. Batéria dodáva 1,30 kW a sieť pokrýva zostávajúcich 0,55 kW."),
   },
 };
 const energyMap = $("#flow-map");
 const flowCanvas = energyMap.querySelector("canvas");
 const flowContext = flowCanvas.getContext("2d");
-const flowNumbers = new Intl.NumberFormat("sk-SK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const flowNumbers = new Intl.NumberFormat(pageLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const energyButtons = [...document.querySelectorAll("[data-flow-scenario]")];
 const energyLabels = {
-  pv: watts => watts ? "Vyrába" : "Nevyrába",
-  grid: watts => watts > 0 ? "Odber" : watts < 0 ? "Export" : "Bez toku",
-  tesla: watts => watts ? "Nabíjanie" : "Nenabíja",
-  battery: watts => watts > 0 ? "Nabíja sa" : watts < 0 ? "Vybíja sa" : "V pokoji",
-  house: () => "Spotreba",
+  pv: watts => watts ? translate("Vyrába") : translate("Nevyrába"),
+  grid: watts => watts > 0 ? translate("Odber") : watts < 0 ? translate("Export") : translate("Bez toku"),
+  tesla: watts => watts ? translate("Nabíjanie") : translate("Nenabíja"),
+  battery: watts => watts > 0 ? translate("Nabíja sa") : watts < 0 ? translate("Vybíja sa") : translate("V pokoji"),
+  house: () => translate("Spotreba"),
 };
 const cableColors = { pv: "#ffc568", grid: "#d0a6fb", tesla: "#68b9ff", battery: "#7ce3b9", house: "#96c9fd" };
 const flowMotion = matchMedia("(prefers-reduced-motion: reduce)");

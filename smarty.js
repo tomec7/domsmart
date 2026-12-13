@@ -24,13 +24,17 @@
     }).join("\n");
   }
 
-  const topics = {
-    prices: { terms: ["cen", "stoj", "kolko", "rozpocet", "balik", "poplat"], link: ["Cenník", "#cennik"], answer: () => `${price(plan => !plan.classList.contains("monthly"))}\n\nKonečnú cenu potvrdíme po konzultácii. Hardvér a elektroinštalácia sa naceňujú samostatne. Ide o domácnosť alebo firmu?` },
-    timing: { terms: ["termin", "trva", "pracovn", "rychlo", "dodani", "kedy"], link: ["Cenník a termíny", "#cennik"], answer: () => `${price(plan => !plan.classList.contains("monthly"), true)}\n\nTermín počítame od potvrdenia rozsahu a sprístupnenia pripravených zariadení.` },
-    support: { terms: ["pausal", "sprav", "servis", "udrzb", "podpor", "mesac", "aktualiz", "zaloh", "mam home assistant", "existujuci"], link: ["Mesačná správa", "#cennik"], answer: () => `Vieme prevziať aj existujúci Home Assistant. Začneme prehliadkou konfigurácie a záloh. Mesačná správa je voliteľná.\n\n${price(plan => plan.classList.contains("monthly"))}` },
+  const english = window.domSmartEnglish?.smarty;
+  const installation = timing => price(plan => !plan.classList.contains("monthly"), timing);
+  const maintenance = () => price(plan => plan.classList.contains("monthly"));
+  const business = () => price(plan => plan.querySelector("[data-offer]")?.dataset.offer === "Firma Pilot", true);
+  const topics = english?.topics({ installation, maintenance, business }) ?? {
+    prices: { terms: ["cen", "stoj", "kolko", "rozpocet", "balik", "poplat"], link: ["Cenník", "#cennik"], answer: () => `${installation(false)}\n\nKonečnú cenu potvrdíme po konzultácii. Hardvér a elektroinštalácia sa naceňujú samostatne. Ide o domácnosť alebo firmu?` },
+    timing: { terms: ["termin", "trva", "pracovn", "rychlo", "dodani", "kedy"], link: ["Cenník a termíny", "#cennik"], answer: () => `${installation(true)}\n\nTermín počítame od potvrdenia rozsahu a sprístupnenia pripravených zariadení.` },
+    support: { terms: ["pausal", "sprav", "servis", "udrzb", "podpor", "mesac", "aktualiz", "zaloh", "mam home assistant", "existujuci"], link: ["Mesačná správa", "#cennik"], answer: () => `Vieme prevziať aj existujúci Home Assistant. Začneme prehliadkou konfigurácie a záloh. Mesačná správa je voliteľná.\n\n${maintenance()}` },
     energy: { terms: ["fotovolt", "solarn", "menic", "prebyt", "elektromobil", "wallbox", "nabij", "tesl", "bateri", "spotreb"], link: ["Interaktívna ukážka", "#ukazky"], answer: () => "Pri kompatibilnom meniči vieme zobraziť výrobu fotovoltiky, spotrebu a odber zo siete. Pri kompatibilnom wallboxe sa dá riadiť nabíjanie podľa prebytku po odrátaní spotreby domu. Pri nabíjačke bez rozhrania na ovládanie môžeme zobraziť merania alebo nastaviť upozornenie. Aký model meniča a nabíjačky máte?" },
     climate: { terms: ["klim", "kuren", "vykur", "termost", "tepelne cerpad", "vetran", "tienen"], link: ["Ukážka riadenia klimatizácie", "#hvac-demo"], answer: () => "Kompatibilnú klimatizáciu alebo vykurovanie vieme riadiť podľa teploty, rozvrhu, obsadenosti alebo dostupného prebytku z fotovoltiky. Pri návrhu rátame aj s ručným ovládaním. Aký model klimatizácie alebo termostatu používate?" },
-    company: { terms: ["firma", "firmy", "prevadzk", "kancel", "sklad", "prevadzke", "pilot", "zasadack", "zony"], link: ["Firemný pilot", "#cennik"], answer: () => `Na začiatok sa dá vybrať jedna prevádzka a do troch zón. Môžeme riešiť svetlá podľa obsadenosti, útlm kúrenia či upozornenia zo senzorov.\n\n${price(plan => plan.querySelector("h4").textContent === "Firma Pilot", true)}. Ktorá zóna alebo úloha vám dnes berie najviac času?` },
+    company: { terms: ["firma", "firmy", "prevadzk", "kancel", "sklad", "prevadzke", "pilot", "zasadack", "zony"], link: ["Firemný pilot", "#cennik"], answer: () => `Na začiatok sa dá vybrať jedna prevádzka a do troch zón. Môžeme riešiť svetlá podľa obsadenosti, útlm kúrenia či upozornenia zo senzorov.\n\n${business()}. Ktorá zóna alebo úloha vám dnes berie najviac času?` },
     compatibility: { terms: ["kompat", "zariad", "znack", "model", "zigbee", "zigbe", "matter", "shelly", "tuya", "aqara", "ikea", "philips", "hue", "tapo", "sonoff", "reolink", "onvif", "apple"], link: ["Prehľad integrácií", "#integracie"], answer: () => "Začíname zoznamom presných modelov a tým, čo má každé zariadenie robiť. Rovnaká značka môže mať rôzne možnosti podľa modelu a spôsobu pripojenia. Napíšte typ zariadenia a model. Ak otázka vyžaduje overenie konkrétneho modelu, môžete ho priložiť k dopytu." },
     home: { terms: ["domacn", "svetl", "zasuv", "zaluz", "zavlah", "smart home", "media", "kamera", "alarm", "senzor", "tlaciaren", "tlaciarn", "server", "pocitac"], link: ["Vyskúšať ovládanie", "#ukazky"], answer: () => "Svetlá, zásuvky, žalúzie, kúrenie, senzory a ďalšie kompatibilné zariadenia sa dajú spojiť do jedného ovládania. Napríklad scéna Odchod zhasne svetlá, vypne vybrané zásuvky a stíši kúrenie. Čo chcete ovládať ako prvé?" },
     access: { terms: ["vzdial", "pristup", "internet", "offline", "bezpec", "sukrom", "hesl", "lokal"], link: ["Praktické otázky", "#faq-title"], answer: () => "Prístup na diaľku a jeho rozsah sa dohodnú pri nasadení. Účet vlastníka ostáva u vás a servisný prístup môžete odobrať. Základné ručné ovládanie kompatibilných lokálnych zariadení môže fungovať aj bez internetu. Prihlasovacie údaje do chatu neposielajte." },
@@ -39,7 +43,7 @@
   };
 
   function normalize(value) {
-    return value.toLocaleLowerCase("sk").normalize("NFD").replace(/\p{Diacritic}/gu, "");
+    return value.toLocaleLowerCase(pageLocale).normalize("NFD").replace(/\p{Diacritic}/gu, "");
   }
 
   function ranked(question) {
@@ -54,7 +58,7 @@
     if (!window.LanguageModel || candidates.length < 2) return [];
     const model = window.LanguageModel;
     const options = {
-      expectedInputs: [{ type: "text", languages: ["en", "sk"] }],
+      expectedInputs: [{ type: "text", languages: english ? ["en"] : ["en", "sk"] }],
       expectedOutputs: [{ type: "text", languages: ["en"] }]
     };
     let session;
@@ -80,7 +84,7 @@
     message.className = "smarty-message " + role;
     const author = document.createElement("span");
     author.className = "smarty-sr";
-    author.textContent = role === "visitor" ? "Vy: " : "Smarty: ";
+    author.textContent = role === "visitor" ? (english?.ui.you ?? "Vy: ") : "Smarty: ";
     const content = document.createElement("p");
     content.textContent = text;
     message.append(author, content);
@@ -109,11 +113,11 @@
     questions.push(question);
     if (questions.length > 10) questions.shift();
     addMessage("visitor", question);
-    status.textContent = "Smarty hľadá odpoveď…";
+    status.textContent = english?.ui.searching ?? "Smarty hľadá odpoveď…";
     try {
       const text = normalize(question);
       const results = ranked(question);
-      const related = /\b(a|aj|to|este|tam|ten|tom|tento|funguje)\b/.test(text);
+      const related = (english?.related ?? /\b(a|aj|to|este|tam|ten|tom|tento|funguje)\b/).test(text);
       let ids = await localModelRoute(question, results);
       if (!ids.length) {
         ids = results.slice(0, 2).filter(result => result === results[0] || result.score >= 2).map(result => result.id);
@@ -123,11 +127,11 @@
         previousTopic = ids[0];
         addMessage("assistant", ids.map(id => topics[id].answer()).join("\n\n"), ids.map(id => topics[id].link));
       } else {
-        const greeting = /^(ahoj|dobry den|dobry vecer|cau|zdravim)[ !.]*$/.test(text);
-        const thanks = /^(dakujem|vdaka|dik)[ !.]*$/.test(text);
-        if (greeting) addMessage("assistant", "Dobrý deň! Čo chcete ovládať alebo zlepšiť? Môžem vám pomôcť vybrať ďalší krok pre domácnosť aj firmu.");
-        else if (thanks) addMessage("assistant", "Rado sa stalo. Ak chcete prejsť konkrétny projekt, pripravíme krátky dopyt na konzultáciu.", [topics.contact.link]);
-        else addMessage("assistant", "Toto neviem spoľahlivo potvrdiť z informácií DomSmart. Skúste doplniť, čo chcete dosiahnuť, a označenie zariadenia. Ak potrebujete konkrétne overenie, pripravte dopyt.", [topics.contact.link]);
+        const greeting = (english?.greeting ?? /^(ahoj|dobry den|dobry vecer|cau|zdravim)[ !.]*$/).test(text);
+        const thanks = (english?.thanks ?? /^(dakujem|vdaka|dik)[ !.]*$/).test(text);
+        if (greeting) addMessage("assistant", english?.ui.greetings ?? "Dobrý deň! Čo chcete ovládať alebo zlepšiť? Môžem vám pomôcť vybrať ďalší krok pre domácnosť aj firmu.");
+        else if (thanks) addMessage("assistant", english?.ui.thankYou ?? "Rado sa stalo. Ak chcete prejsť konkrétny projekt, pripravíme krátky dopyt na konzultáciu.", [topics.contact.link]);
+        else addMessage("assistant", english?.ui.unknown ?? "Toto neviem spoľahlivo potvrdiť z informácií DomSmart. Skúste doplniť, čo chcete dosiahnuť, a označenie zariadenia. Ak potrebujete konkrétne overenie, pripravte dopyt.", [topics.contact.link]);
       }
     } finally {
       status.textContent = "";
@@ -156,7 +160,7 @@
   document.querySelector("#smarty-contact").addEventListener("click", () => {
     const request = document.querySelector("#brief-form textarea[name=description]");
     if (questions.length) {
-      const brief = "Otázky zo Smartyho:\n" + questions.slice(-4).map(question => "• " + question).join("\n");
+      const brief = (english?.ui.briefTitle ?? "Otázky zo Smartyho:") + "\n" + questions.slice(-4).map(question => "• " + question).join("\n");
       if (!request.value.trim()) request.value = brief.slice(0, request.maxLength);
     }
     toggle(false, false);
