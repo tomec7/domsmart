@@ -407,8 +407,11 @@ dialog figcaption { text-align: center; padding-top: .45rem; }
 @media (max-width: 760px) {
   .language-switch a { min-width: 37px; min-height: 36px; }
 }
-@media (max-width: 355px) {
+@media (max-width: 600px) {
+  .header-inner { gap: 1.25rem; }
   .header-actions > .button { display: none; }
+  .language-switch a { min-width: 44px; min-height: 44px; }
+  .hero h1 { line-height: 1.06; letter-spacing: -.06em; }
 }
 @media (min-width: 761px) and (max-width: 850px) {
   .header nav { gap: .65rem; }
