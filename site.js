@@ -519,8 +519,9 @@ brief.addEventListener("submit", async event => {
   const offer = brief.elements.namedItem("offer").selectedOptions[0].textContent;
   const space = brief.elements.namedItem("space").selectedOptions[0].textContent;
   const email = values.get("email");
+  const subject = "DomSmart – " + offer;
   const payload = new URLSearchParams({
-    _subject: "DomSmart – " + offer,
+    _subject: subject,
     email,
     _replyto: email,
     _captcha: "false",
@@ -536,13 +537,24 @@ brief.addEventListener("submit", async event => {
       method: "POST",
       headers: { Accept: "application/json" },
       body: payload,
+      signal: AbortSignal.timeout(15000),
     });
     const data = await response.json();
     if (!response.ok || ![true, "true"].includes(data.success)) throw new Error(translate("Odoslanie zlyhalo"));
     brief.reset();
     status.textContent = translate("Dopyt bol odoslaný. Odpovieme na e-mail, ktorý ste uviedli.");
   } catch {
-    status.textContent = translate("Dopyt sa nepodarilo odoslať. Skúste znova alebo použite kontaktný e-mail.");
+    status.textContent = translate("Doručenie sa nepodarilo potvrdiť. Dopyt môžete poslať priamo e-mailom.");
+    const fallback = element("a", "text-link", translate("Otvoriť dopyt v e-maile"));
+    const body = [
+      translate("Typ priestoru") + ": " + space,
+      translate("Služba") + ": " + offer,
+      translate("Váš e-mail") + ": " + email,
+      "",
+      description
+    ].join("\n");
+    fallback.href = "mailto:" + contactAddress + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    status.append(" ", fallback);
   } finally {
     briefSubmit.disabled = false;
   }
