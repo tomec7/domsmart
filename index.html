@@ -30,6 +30,8 @@
   </script>
   <link rel="stylesheet" href="/analytics.css">
   <script defer src="/analytics.js" data-measurement-id="G-NFGGXL9T0M"></script>
+  <link rel="stylesheet" href="/smarty.css">
+  <script defer src="/smarty.js"></script>
 </head>
 <body id="hore">
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -355,5 +357,20 @@
   <p><a href="https://policies.google.com/technologies/partner-sites?hl=sk" target="_blank" rel="noopener noreferrer">Ako Google spracúva tieto údaje</a></p>
   <div class="analytics-actions"><button type="button" data-deny>Odmietnuť</button><button type="button" data-allow>Povoliť analytiku</button></div>
 </aside>
+<button type="button" class="smarty-launch" id="smarty-launch" aria-expanded="false" aria-controls="smarty-panel" hidden><span class="smarty-icon" aria-hidden="true">✦</span> Opýtajte sa Smartyho</button>
+<section class="smarty-panel" id="smarty-panel" aria-labelledby="smarty-title" hidden>
+  <header class="smarty-header"><span class="smarty-icon" aria-hidden="true">✦</span><div><h2 id="smarty-title" tabindex="-1">Smarty</h2><p>Asistent DomSmart</p></div><button type="button" class="smarty-close" id="smarty-close" aria-label="Zavrieť chat">×</button></header>
+  <div class="smarty-log" id="smarty-log" role="log" aria-label="Konverzácia so Smartym" aria-live="polite">
+    <article class="smarty-message assistant"><p>Dobrý deň, som Smarty. Pomôžem vám s cenami, zariadeniami, fotovoltikou alebo správou Home Assistanta. Čo chcete vyriešiť?</p></article>
+  </div>
+  <div class="smarty-suggestions" aria-label="Návrhy otázok">
+    <button type="button" data-smarty-question="Koľko stojí nasadenie?">Ceny</button>
+    <button type="button" data-smarty-question="Dá sa prepojiť fotovoltika a wallbox?">Fotovoltika a auto</button>
+    <button type="button" data-smarty-question="Čo viete urobiť pre firmu?">Pre firmy</button>
+  </div>
+  <p class="smarty-status" id="smarty-status" role="status"></p>
+  <form class="smarty-form" id="smarty-form"><label class="smarty-sr" for="smarty-question">Vaša otázka</label><input id="smarty-question" type="text" maxlength="480" placeholder="Napíšte otázku" autocomplete="off" required><button type="submit">Opýtať sa</button></form>
+  <div class="smarty-bottom"><small>Otázky ostávajú v tejto karte.</small><button type="button" class="smarty-contact" id="smarty-contact">Pripraviť dopyt</button></div>
+</section>
 </body>
 </html>
